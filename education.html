@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WORLD 1-3 // Alya's Education Journey</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       SUPER MARIO RETRO MONOCHROME / NAVY / BEIGE THEME
+       ========================================================= */
+    body {
+      background-color: #0F172A !important;
+      background-image:
+        linear-gradient(to right, rgba(245, 240, 230, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 240, 230, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 25% 25%, #1E293B 0%, #0F172A 75%) !important;
+      background-size: 32px 32px, 32px 32px, 100% 100% !important;
+      font-family: 'Space Mono', monospace !important;
+      color: #111111 !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 14px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E293B;
+      border-left: 3px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F5F0E6;
+      border: 3px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EAB308;
+    }
+
+    .container {
+      width: calc(100vw - 536px) !important;
+      max-width: 1200px !important;
+      min-width: 680px !important;
+      margin: 0 auto !important;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 50px;
+    }
+
+    /* MARIO TOP HUD BAR */
+    .mario-hud {
+      background: #111111;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 12px 18px;
+      border: 3.5px solid #F5F0E6;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 6px 6px 0px #1E3A8A;
+    }
+
+    .hud-item span {
+      display: block;
+      color: #94A3B8;
+      font-size: 9px;
+      margin-bottom: 4px;
+    }
+
+    /* PIXEL BLOCK CARDS */
+    .card {
+      background: #F5F0E6 !important;
+      background-image: none !important;
+      border: 3.5px solid #111111 !important;
+      border-radius: 14px !important;
+      box-shadow: 6px 6px 0px #1E3A8A, 10px 10px 0px #111111 !important;
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      color: #111111 !important;
+    }
+
+    .card.navy-card {
+      background: #1E293B !important;
+      color: #F5F0E6 !important;
+      border-color: #F5F0E6 !important;
+      box-shadow: 6px 6px 0px #334155, 10px 10px 0px #111111 !important;
+    }
+
+    .card.white-card {
+      background: #FFFFFF !important;
+      box-shadow: 6px 6px 0px #475569, 10px 10px 0px #111111 !important;
+    }
+
+    /* HERO BANNER */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(180deg, #1E3A8A 0%, #0F172A 100%) !important;
+      color: #F5F0E6 !important;
+      border: 3.5px solid #F5F0E6 !important;
+      box-shadow: 7px 7px 0px #475569, 11px 11px 0px #111111 !important;
+      text-align: center;
+      padding-top: 32px !important;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Press Start 2P', monospace !important;
+      font-size: 21px !important;
+      line-height: 1.5;
+      color: #FFFFFF !important;
+      text-shadow: 3px 3px 0px #111111, 5px 5px 0px #334155 !important;
+      margin: 10px 0 14px;
+    }
+
+    .floating-sticker {
+      position: absolute;
+      background: #F5F0E6;
+      color: #111111;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      padding: 6px 12px;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px #111111;
+      z-index: 5;
+    }
+
+    .pixel-badge {
+      display: inline-block;
+      background: #1E3A8A;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9.5px;
+      padding: 6px 12px;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px #111111;
+      margin-bottom: 10px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      background: #EAB308;
+      color: #111111;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10.5px;
+      padding: 7px 13px;
+      border: 3px solid #111111;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    /* WARP PIPE NAVIGATION BAR */
+    .navbar {
+      background: #1E293B !important;
+      background-image: none !important;
+      border: 3.5px solid #F5F0E6 !important;
+      box-shadow: 6px 6px 0px #1E3A8A, 10px 10px 0px #111111 !important;
+      border-radius: 14px !important;
+      padding: 12px !important;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace !important;
+      font-weight: 700 !important;
+      font-size: 13.5px !important;
+      padding: 8px 14px !important;
+      margin: 4px !important;
+      border: 3px solid #111111 !important;
+      border-radius: 8px !important;
+      box-shadow: 3px 3px 0px #111111 !important;
+      transform: none !important;
+      transition: transform 0.15s ease, background 0.15s ease !important;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px) !important;
+      background: #EAB308 !important;
+      color: #111111 !important;
+    }
+
+    .nav-btn.pink   { background: #F5F0E6 !important; color: #111111 !important; }
+    .nav-btn.lime   { background: #1E3A8A !important; color: #FFFFFF !important; }
+    .nav-btn.blue   { background: #334155 !important; color: #F5F0E6 !important; }
+    .nav-btn.yellow { background: #CBD5E1 !important; color: #111111 !important; }
+    .nav-btn.purple { background: #0F172A !important; color: #F5F0E6 !important; }
+    .nav-btn.orange { background: #E2E8F0 !important; color: #111111 !important; }
+    .nav-btn.cyan   { background: #1E40AF !important; color: #FFFFFF !important; }
+    .nav-btn.mint   { background: #475569 !important; color: #FFFFFF !important; }
+
+    /* =========================================================
+       INTERACTIVE CLICK-TO-EXPAND EDUCATION STAGE CARDS
+       ========================================================= */
+    .edu-timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .edu-stage-card {
+      background: #FFFFFF;
+      border: 3.5px solid #111111;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 6px 6px 0px #1E3A8A;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .edu-stage-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 8px 8px 0px #EAB308;
+    }
+
+    .edu-stage-card.active-stage {
+      background: #1E293B;
+      color: #F5F0E6;
+      border-color: #F5F0E6;
+      box-shadow: 6px 6px 0px #EAB308, 10px 10px 0px #111111;
+    }
+
+    .edu-stage-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .edu-logo-box {
+      width: 115px;
+      height: 115px;
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 4px 4px 0px #334155;
+      margin: 0 auto;
+    }
+
+    .edu-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .edu-details {
+      flex: 1 1 320px;
+    }
+
+    .stage-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      background: #1E3A8A;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8.5px;
+      padding: 5px 10px;
+      border: 2px solid #111111;
+      border-radius: 5px;
+    }
+
+    .expand-toggle-pill {
+      display: inline-block;
+      background: #EAB308;
+      color: #111111;
+      font-family: 'Space Mono', monospace;
+      font-weight: bold;
+      font-size: 0.82em;
+      padding: 4px 11px;
+      border: 2px solid #111111;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0px #111111;
+      transition: background 0.15s ease;
+    }
+
+    .edu-stage-card:hover .expand-toggle-pill {
+      background: #F5F0E6;
+    }
+
+    .edu-details h3 {
+      margin: 0 0 8px;
+      font-size: 1.2em;
+    }
+
+    .edu-details p {
+      margin: 4px 0;
+      font-size: 0.92em;
+      line-height: 1.55;
+    }
+
+    /* EXPANDABLE MEMORY & PHOTO DRAWER INSIDE EACH SCHOOL */
+    .school-drawer {
+      display: none;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 3px dashed #94A3B8;
+      animation: fadeSlideDown 0.25s ease;
+    }
+
+    .edu-stage-card.open .school-drawer {
+      display: block;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .drawer-story-box {
+      background: #F5F0E6;
+      color: #111111;
+      border: 2.5px solid #111111;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.9em;
+      line-height: 1.6;
+      box-shadow: 4px 4px 0px #1E3A8A;
+    }
+
+    .drawer-story-box.story-only {
+      margin-bottom: 0;
+    }
+
+    .drawer-photos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .drawer-photo-card {
+      background: #FFFFFF;
+      border: 2.5px solid #111111;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      color: #111111;
+      box-shadow: 4px 4px 0px #334155;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .drawer-photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0px #EAB308;
+    }
+
+    .drawer-photo-slot {
+      width: 100%;
+      height: 170px;
+      background: #0F172A;
+      border: 2px solid #111111;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #CBD5E1;
+      font-size: 0.8em;
+      padding: 8px;
+    }
+
+    .drawer-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .drawer-photo-card p {
+      margin: 8px 0 2px;
+      font-size: 0.82em;
+      font-weight: bold;
+    }
+
+    /* =========================================================
+       FULL-SCREEN RETRO PHOTO LIGHTBOX MODAL
+       ========================================================= */
+    .photo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 100000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-lightbox.active {
+      display: flex;
+      animation: fadeSlideDown 0.2s ease;
+    }
+
+    .lightbox-frame {
+      background: #F5F0E6;
+      border: 4px solid #111111;
+      border-radius: 14px;
+      padding: 16px;
+      max-width: 90vw;
+      max-height: 90vh;
+      box-shadow: 8px 8px 0px #1E3A8A, 12px 12px 0px #111111;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-frame img {
+      max-width: 82vw;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 3px solid #111111;
+      border-radius: 8px;
+      background: #0F172A;
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 1.05em;
+      color: #111111;
+      background: #EAB308;
+      padding: 6px 16px;
+      border: 2.5px solid #111111;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 8px 12px;
+      border: 3px solid #111111;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .lightbox-close-btn:hover {
+      background: #EAB308;
+      color: #111111;
+    }
+
+    /* VIBE LINK PILLS */
+    .vibe-link {
+      display: inline-block;
+      background: #EAB308;
+      color: #111111;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 2px 10px;
+      border: 2px solid #111111;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0px #111111;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .vibe-link:hover {
+      background: #F5F0E6;
+      color: #111111;
+      transform: translate(-1px, -1px);
+    }
+
+    /* =========================================================
+       DIPLOMA IN LIBRARY INFORMATICS SUBJECT & SKILL XP SECTION
+       ========================================================= */
+    .xp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .xp-box {
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 15px 16px;
+      box-shadow: 4px 4px 0px #334155;
+      color: #111111;
+    }
+
+    .stat-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 0.86em;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .stat-bar-bg {
+      width: 100%;
+      height: 16px;
+      background: #CBD5E1;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: #1E3A8A;
+    }
+
+    /* INTERACTIVE ? MYSTERY BLOCKS */
+    .mystery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .q-fact-box {
+      background: #EAB308;
+      border: 3.5px solid #111111;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 5px 5px 0px #111111;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .q-fact-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .q-fact-box.revealed {
+      background: #F5F0E6;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      cursor: default;
+    }
+
+    .q-big-mark {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 26px;
+      color: #111111;
+      text-shadow: 2px 2px 0px #F5F0E6;
+      margin-bottom: 8px;
+    }
+
+    /* FLOATING BACK TO TOP BUTTON */
+    #backToTopBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 268px;
+      background: #EAB308;
+      color: #111111;
+      border: 3px solid #111111;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px #111111;
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #backToTopBtn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #backToTopBtn:hover {
+      background: #F5F0E6;
+      transform: translateY(-3px);
+    }
+
+    /* =========================================================
+       STUDY DESK LEFT & RIGHT MARIO ARCADE SIDEBARS
+       ========================================================= */
+    .side-chaos-left,
+    .side-chaos-right {
+      position: fixed;
+      top: 18px;
+      width: 245px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .side-chaos-left { left: 18px; }
+    .side-chaos-right { right: 18px; }
+
+    .side-sticker-box {
+      background: #F5F0E6;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 13px 12px;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      color: #111111;
+      font-size: 0.9em;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .side-sticker-box:hover {
+      transform: scale(1.04) !important;
+      z-index: 30;
+    }
+
+    .student-id-card {
+      background: linear-gradient(180deg, #1E3A8A 0%, #1E3A8A 30%, #F5F0E6 30%, #F5F0E6 100%);
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 9px 11px 12px;
+      box-shadow: 5px 5px 0px #475569;
+      text-align: center;
+      color: #111111;
+    }
+
+    .pomo-screen {
+      background: #0F172A;
+      color: #EAB308;
+      border: 2.5px solid #111111;
+      border-radius: 8px;
+      padding: 8px;
+      margin: 7px 0;
+      font-family: "Courier New", monospace;
+      font-size: 1.45em;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .book-spines {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 4px;
+    }
+
+    .book-spine {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      padding: 8px 5px;
+      border: 2px solid #111111;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.72em;
+      box-shadow: 2px 2px 0px #111111;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .book-spine:hover {
+      transform: translateY(-5px);
+    }
+
+    .win98-popup {
+      background: #E2E8F0;
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      color: #111111;
+      font-size: 0.9em;
+      text-align: left;
+    }
+
+    .win98-bar {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-weight: bold;
+      padding: 5px 9px;
+      border-bottom: 2.5px solid #111111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .win98-x {
+      background: #F5F0E6;
+      color: #111111;
+      border: 1.5px solid #111111;
+      font-weight: bold;
+      padding: 1px 7px;
+      cursor: pointer;
+    }
+
+    .sticky-note {
+      background: #F5F0E6;
+      border: 3px solid #111111;
+      border-top: 12px solid #1E3A8A;
+      padding: 11px 12px;
+      box-shadow: 5px 5px 0px #111111;
+      text-align: left;
+      font-size: 0.86em;
+    }
+
+    .todo-item {
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(17, 17, 17, 0.35);
+      user-select: none;
+    }
+
+    .chaos-receipt {
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-top: 7px dashed #111111;
+      border-bottom: 7px dashed #111111;
+      padding: 11px;
+      box-shadow: 5px 5px 0px #475569;
+      font-family: "Courier New", monospace;
+      font-size: 0.83em;
+      line-height: 1.45;
+      text-align: left;
+      color: #111111;
+    }
+
+    .mini-action-btn {
+      margin-top: 6px;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: 'Space Mono', monospace;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0px #111111;
+      font-size: 0.86em;
+    }
+
+    .mini-action-btn:hover {
+      background: #EAB308;
+      color: #111111;
+    }
+
+    .mini-action-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    @media (max-width: 1180px) {
+      .container {
+        width: 94vw !important;
+        min-width: auto !important;
+      }
+      .side-chaos-left,
+      .side-chaos-right {
+        display: none;
+      }
+      #backToTopBtn {
+        right: 22px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+<audio id="localBgm" loop preload="auto" src="videos/tetris.mp4"></audio>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button type="button" id="backToTopBtn" onclick="scrollToTop()">⬆ TOP</button>
+
+  <!-- FULL-SCREEN PHOTO LIGHTBOX MODAL -->
+  <div id="photoLightbox" class="photo-lightbox" onclick="closePhotoLightbox()">
+    <div class="lightbox-frame" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close-btn" onclick="closePhotoLightbox()">✕ CLOSE</button>
+      <img id="lightboxImg" src="" alt="Expanded Memory">
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LEFT MARGIN: STUDY DESK & CAMPUS KIT
+       ========================================================= -->
+  <div class="side-chaos-left">
+    <!-- 1. STUDENT ID LANYARD CARD -->
+    <div class="student-id-card">
+      <div style="color: #F5F0E6; font-weight: bold; font-size: 0.78em; letter-spacing: 1px;">🎓 UiTM STUDENT PASS</div>
+      <div style="margin-top: 11px; font-weight: bold; font-size: 0.98em;">ALYA ANTASYA NUR</div>
+      <div style="font-size: 0.8em; color: #334155; margin-top: 2px;">Dip. Library Informatics</div>
+      <div style="margin-top: 6px; background: #E2E8F0; border: 1.5px solid #111; border-radius: 6px; padding: 3px; font-size: 0.78em; font-weight: bold;">
+        CAMPUS: KEDAH // 2025–NOW
+      </div>
+    </div>
+
+    <!-- 2. POMODORO STUDY TIMER -->
+    <div class="side-sticker-box" style="background: #E2E8F0;">
+      <div style="font-weight: bold;">🍅 STUDY CRAM TIMER</div>
+      <div class="pomo-screen" id="pomoDisplay">25:00</div>
+      <button type="button" class="mini-action-btn" style="background: #EAB308; color: #111;" onclick="togglePomo()" id="pomoBtn">▶ Start</button>
+      <button type="button" class="mini-action-btn" style="background: #111; color: #F5F0E6;" onclick="resetPomo()">↺ Reset</button>
+    </div>
+
+    <!-- 3. LIBRARY INFORMATICS MINI BOOKSHELF (IML254 - IML257) -->
+    <div class="side-sticker-box" style="background: #F5F0E6;">
+      <div style="font-weight: bold;">📚 IML BOOKSHELF (TAP!)</div>
+      <div class="book-spines">
+        <span class="book-spine" style="background: #1E3A8A; color: #FFF;" onclick="bookFact('IML254: Web Content Development — Coding this exact retro scrapbook! 💻')">IML254</span>
+        <span class="book-spine" style="background: #EAB308; color: #111;" onclick="bookFact('IML255: Subject Cataloging & Classification — Organizing all knowledge! 🗂️')">IML255</span>
+        <span class="book-spine" style="background: #334155; color: #FFF;" onclick="bookFact('IML256: Multimedia & Digital Publishing — Creative layouts & media! 🎨')">IML256</span>
+        <span class="book-spine" style="background: #CBD5E1; color: #111;" onclick="bookFact('IML257: Libraries & Customers — Connecting people to info! 🤝')">IML257</span>
+      </div>
+      <div id="bookNote" style="font-size: 0.8em; margin-top: 5px; font-style: italic;">Tap an IML book spine above!</div>
+    </div>
+
+    <!-- 4. STUDY XP & COKE/MILO METER -->
+    <div class="side-sticker-box" style="background: #CBD5E1;">
+      <div style="font-weight: bold;">🧠 STUDY XP: <span id="studyXp">100</span>%</div>
+      <button type="button" class="mini-action-btn" onclick="boostStudy()">Drink Coke &amp; Milo ⚡</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RIGHT MARGIN: SCHOOL NOSTALGIA & EXAM LUCK
+       ========================================================= -->
+  <div class="side-chaos-right">
+    <!-- 1. WINDOWS 98 ASSIGNMENT ALERT -->
+    <div class="win98-popup">
+      <div class="win98-bar">
+        <span>💾 IML254_FINAL_V9.EXE</span>
+        <button type="button" class="win98-x" onclick="alert('Status: Submitted 1 minute before 11:59 PM!! 🎉🔥')">?</button>
+      </div>
+      <div style="padding: 11px; text-align: center; font-weight: bold;">
+        DEADLINE ALERT:<br>
+        17 years of school &amp; still cramming at 2 AM!! 📚💥
+        <br>
+        <button type="button" class="mini-action-btn" style="margin-top: 7px;" onclick="boostStudy()">Manifest A+ ✨</button>
+      </div>
+    </div>
+
+    <!-- 2. CLICKABLE STICKY NOTE CHECKLIST -->
+    <div class="sticky-note">
+      <div style="font-weight: bold; margin-bottom: 5px;">📌 ACADEMIC QUEST LOG:</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">✅ Tadika Coloring Master</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">✅ UPSR &amp; PT3 Survivor</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">✅ SPM @ SMKDE</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">⬜ Graduate UiTM Kedah 🎓</div>
+    </div>
+
+    <!-- 3. SCHOOL CANTEEN & STATIONERY RECEIPT -->
+    <div class="chaos-receipt">
+      <div style="text-align: center; font-weight: bold; border-bottom: 1.5px dashed #111; padding-bottom: 4px; margin-bottom: 5px;">
+        🧾 KOPERASI RECEIPT
+      </div>
+      <div>1x Nasi Lemak Kantin . RM2</div>
+      <div>1x 2B Pencil + Eraser  RM3</div>
+      <div>1x UiTM Printout ..... RM1</div>
+      <div>1x Coke &amp; Iced Milo .. RM5</div>
+      <div style="border-top: 1.5px dashed #111; margin-top: 5px; padding-top: 4px; font-weight: bold; text-align: right;">
+        GRADE GOAL: 4.00 ★
+      </div>
+    </div>
+
+    <!-- 4. EXAM MAGIC 8-BALL -->
+    <div class="side-sticker-box" style="background: #E2E8F0;">
+      <div style="font-weight: bold;">🎱 EXAM ORACLE</div>
+      <div id="examFortune" style="font-size: 0.85em; margin: 6px 0; font-style: italic;">"Dean's List energy is locked in for this semester!"</div>
+      <button type="button" class="mini-action-btn" style="background: #111; color: #F5F0E6;" onclick="newExamFortune()">Shake Oracle ✨</button>
+    </div>
+
+    <div class="side-sticker-box" style="background: #1E293B; color: #F5F0E6;">
+      <div style="font-weight: bold; margin-bottom: 6px;">🎵 STUDY BGM</div>
+      <button type="button" id="bgmBtn" class="mini-action-btn" style="background: #F5F0E6; color: #111; width: 100%;" onclick="toggleBGM()">▶ Play BGM 🎵</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CENTER SCRAPBOOK CONTAINER
+       ========================================================= -->
+  <div class="container">
+    <!-- MARIO HUD BAR -->
+    <div class="mario-hud">
+      <div class="hud-item"><span>PLAYER</span>ALYA</div>
+      <div class="hud-item"><span>EXP</span><span id="hudScore" style="color: #F5F0E6; font-size: 11px;">009900</span></div>
+      <div class="hud-item"><span>COINS</span>🪙 x<span id="hudCoins" style="color: #EAB308; font-size: 11px;">26</span></div>
+      <div class="hud-item"><span>WORLD</span>1-3 STUDY</div>
+      <div class="hud-item"><span>COURSE</span>LIB. INFO</div>
+    </div>
+
+    <!-- TOP BANNER -->
+    <div class="card hero-banner">
+      <span class="floating-sticker" style="top: 10px; left: 18px;">WORLD 1-3</span>
+      <span class="floating-sticker" style="top: 10px; right: 18px; background: #1E3A8A; color: #FFF;">2009 – PRESENT</span>
+
+      <h1>★ MY EDUCATION JOURNEY ★</h1>
+      <marquee behavior="scroll" direction="left" style="background: #111111; color: #F5F0E6; padding: 9px; border: 2px solid #64748B; border-radius: 6px; font-weight: bold;">
+        TADIKA AL-HAKMAH ✦ SK BANDAR BARU SELAYANG ✦ SMK IDEAL HEIGHTS ✦ SMK DARUL EHSAN ✦ UiTM CAWANGAN KEDAH (DIPLOMA IN LIBRARY INFORMATICS) ✦
+      </marquee>
+    </div>
+
+    <!-- WARP PIPE NAVIGATION MENU -->
+    <div class="navbar">
+      <a href="index.html" class="nav-btn pink">🏠 Home</a>
+      <a href="about.html" class="nav-btn lime">✨ About Me</a>
+      <a href="education.html" class="nav-btn blue">📓 Education</a>
+      <a href="experiences.html" class="nav-btn yellow">🎟️ Experiences</a>
+      <a href="family.html" class="nav-btn purple">🧲 Family</a>
+      <a href="friends.html" class="nav-btn orange">📸 Friends</a>
+      <a href="personalinterest.html" class="nav-btn cyan">🕹️ Interests</a>
+      <a href="captures.html" class="nav-btn mint">🎞️ Captures</a>
+    </div>
+
+    <!-- SECTION 1: INTERACTIVE CLICKABLE 5-STAGE EDUCATION TIMELINE -->
+    <div class="card">
+      <div style="text-align: center;">
+        <span class="pixel-badge">TAP ANY SCHOOL TO UNLOCK ITS STORY &amp; MEMORIES 📖</span>
+        <h2 style="margin-top: 4px; margin-bottom: 4px;">From UiTM right now all the way back to my tadika days! 🎓✨</h2>
+        <p style="margin-top: 0; color: #334155;">Click on any school card below to read the story — and click any photo to zoom in full-size!</p>
+      </div>
+
+      <div class="edu-timeline-list">
+        <!-- 1. PRESENT - UITM (TOP — PHOTOS + STORY) -->
+        <div class="edu-stage-card active-stage open" data-has-photos="true" onclick="toggleSchoolDrawer(this)">
+          <div class="edu-stage-top">
+            <div class="edu-logo-box">
+              <img src="images/uitm.jpeg" alt="UiTM Logo">
+            </div>
+            <div class="edu-details">
+              <div class="stage-header-row">
+                <span class="stage-pill" style="background: #EAB308; color: #111111;">STAGE 1-5 // CURRENT BOSS LEVEL</span>
+                <span class="expand-toggle-pill">📸 Hide Photos &amp; Story ▲</span>
+              </div>
+              <h3 style="color: #FFFFFF;">1. Present: Universiti Teknologi MARA (UiTM) 🎓</h3>
+              <p><b>Campus:</b> <a href="https://kedah.uitm.edu.my/" target="_blank" class="vibe-link" onclick="event.stopPropagation()">UiTM Cawangan Kedah ↗</a> (Merbok)</p>
+              <p><b>Course / Program:</b> Diploma in Library Informatics</p>
+              <p><b>Years:</b> 2025 – Present</p>
+              <p style="color: #CBD5E1;"><b>Current Vibe:</b> Assignments, cataloging &amp; classification labs, coding websites (IML254!), roommate chaos, and campus life!</p>
+            </div>
+          </div>
+
+          <div class="school-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-story-box">
+              <b>🎓 UiTM Kedah Chapter Notes:</b> Moving up north to Merbok for my Diploma in Library Informatics has been my favorite growth arc so far! Between rushing <b>IML254</b> web coding projects, mastering <b>IML255</b> subject cataloging, creating multimedia layouts in <b>IML256</b>, and learning user services in <b>IML257</b>, campus life is non-stop laughs and late-night Coke/Iced Milo study runs.
+            </div>
+            <div class="drawer-photos-grid">
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/uitm1.jpeg" alt="UiTM Campus 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">📸<br><b>educationn/uitm1.jpeg</b><br><small>Add campus photo here!</small></div>
+                </div>
+                <p>Merbok Campus Life 🎓</p>
+              </div>
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/uitm2.jpeg" alt="UiTM Campus 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">💻<br><b>educationn/uitm2.jpeg</b><br><small>Add lecture/study photo!</small></div>
+                </div>
+                <p>IM144 Squad Grind 💻</p>
+              </div>
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/uitm3.jpeg" alt="UiTM Campus 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">🌅<br><b>educationn/uitm3.jpeg</b><br><small>Last day of exam!</small></div>
+                </div>
+                <p>Last day of exam! ✨</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. HIGH SCHOOL (PHOTOS + STORY) -->
+        <div class="edu-stage-card" style="background: #FFFFFF;" data-has-photos="true" onclick="toggleSchoolDrawer(this)">
+          <div class="edu-stage-top">
+            <div class="edu-logo-box">
+              <img src="images/smkde.jpeg" alt="SMK Darul Ehsan Logo">
+            </div>
+            <div class="edu-details">
+              <div class="stage-header-row">
+                <span class="stage-pill">STAGE 1-4 // UPPER FORM &amp; SPM</span>
+                <span class="expand-toggle-pill">📸 View Photos &amp; Story ▼</span>
+              </div>
+              <h3 style="color: #1E3A8A;">2. High School (Upper Form / SPM)</h3>
+              <p><b>School Name:</b> SMK Darul Ehsan (SMKDE)</p>
+              <p><b>Years:</b> 2020 – 2022</p>
+              <p><b>Core Memory:</b> Surviving SPM with my high school besties!</p>
+            </div>
+          </div>
+
+          <div class="school-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-story-box">
+              <b>📓 SMK Darul Ehsan Era:</b> Upper form was a rollercoaster of online PdPR classes, returning to school uniforms, extra revision classes, and counting down the final days of SPM with my closest classmates. Easily some of my funniest core memories!
+            </div>
+            <div class="drawer-photos-grid">
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/smkde1.jpeg" alt="SMKDE 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">📸<br><b>educationn/smkde1.jpeg</b><br><small>Add SMKDE photo here!</small></div>
+                </div>
+                <p>CloseFriends ✌️</p>
+              </div>
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/smkde2.jpeg" alt="SMKDE 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">🎓<br><b>educationn/smkde2.jpeg</b><br><small>Add SPM day photo!</small></div>
+                </div>
+                <p>Last Day of SPM 🎉</p>
+              </div>
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/smkde3.jpeg" alt="SMKDE 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">💖<br><b>educationn/smkde3.jpeg</b><br><small>Add school event photo!</small></div>
+                </div>
+                <p>High School Besties 🌟</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SECONDARY SCHOOL (PHOTOS + STORY) -->
+        <div class="edu-stage-card" style="background: #E2E8F0;" data-has-photos="true" onclick="toggleSchoolDrawer(this)">
+          <div class="edu-stage-top">
+            <div class="edu-logo-box">
+              <img src="images/smkih.jpeg" alt="SMK Ideal Heights Logo">
+            </div>
+            <div class="edu-details">
+              <div class="stage-header-row">
+                <span class="stage-pill" style="background: #334155;">STAGE 1-3 // LOWER FORM &amp; PT3</span>
+                <span class="expand-toggle-pill">📸 View Photos &amp; Story ▼</span>
+              </div>
+              <h3 style="color: #0F172A;">3. Secondary School (Lower Form)</h3>
+              <p><b>School Name:</b> SMK Ideal Heights (SMKIH)</p>
+              <p><b>Years:</b> 2017 – 2019</p>
+              <p><b>Core Memory:</b> Form 1 to Form 3 adventures and PT3 era!</p>
+            </div>
+          </div>
+
+          <div class="school-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-story-box">
+              <b>⚡ SMK Ideal Heights Era:</b> Stepping into secondary school for the first time! From learning how to navigate bigger school blocks in Form 1 to joining co-curricular activities and conquering PT3 in Form 3, these three years built my teenage confidence.
+            </div>
+            <div class="drawer-photos-grid">
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/smkih1.jpeg" alt="SMKIH 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">🏫<br><b>educationn/smkih1.jpeg</b><br><small>Add SMKIH photo here!</small></div>
+                </div>
+                <p>Kawad Kaki KRS Gang 🎒</p>
+              </div>
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/smkih2.jpeg" alt="SMKIH 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">🏆<br><b>educationn/smkih2.jpeg</b><br><small>Add club/sports photo!</small></div>
+                </div>
+                <p>State-Level Choral Speaking Competition 🏅</p>
+              </div>
+              <div class="drawer-photo-card" onclick="openPhotoLightbox(this)">
+                <div class="drawer-photo-slot">
+                  <img src="educationn/smkih3.jpeg" alt="SMKIH 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <div style="display: none;">📚<br><b>educationn/smkih3.jpeg</b><br><small>Add PT3 memory photo!</small></div>
+                </div>
+                <p>PT3 Throwback ✨</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. PRIMARY SCHOOL (STORY ONLY) -->
+        <div class="edu-stage-card" style="background: #FFFFFF;" data-has-photos="false" onclick="toggleSchoolDrawer(this)">
+          <div class="edu-stage-top">
+            <div class="edu-logo-box">
+              <img src="images/skbbs.jpeg" alt="SK Bandar Baru Selayang Logo">
+            </div>
+            <div class="edu-details">
+              <div class="stage-header-row">
+                <span class="stage-pill" style="background: #111111;">STAGE 1-2 // PRIMARY SCHOOL</span>
+                <span class="expand-toggle-pill">📖 View Story ▼</span>
+              </div>
+              <h3 style="color: #1E3A8A;">4. Primary School (Sekolah Rendah)</h3>
+              <p><b>School Name:</b> Sekolah Kebangsaan Bandar Baru Selayang (SKBBS)</p>
+              <p><b>Years:</b> 2011 – 2016</p>
+              <p><b>Core Memory:</b> UPSR era, Hari Sukan, and recess snacks.</p>
+            </div>
+          </div>
+
+          <div class="school-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-story-box story-only">
+              <b>🏃‍♀️ SK Bandar Baru Selayang Era:</b> Six full years of pure childhood nostalgia! Sprinting to the canteen when the recess bell rang for RM2 nasi lemak, cheering my lungs out during Hari Sukan, collecting cute erasers and stationery from the school koperasi, and finishing Standard 6 by surviving UPSR. Those early years taught me teamwork and gave me my very first childhood memories!
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. KINDERGARTEN / TADIKA (STORY ONLY) -->
+        <div class="edu-stage-card" style="background: #E2E8F0;" data-has-photos="false" onclick="toggleSchoolDrawer(this)">
+          <div class="edu-stage-top">
+            <div class="edu-logo-box">
+              <img src="images/tah.jpeg" alt="Tadika Al-Hakmah Logo">
+            </div>
+            <div class="edu-details">
+              <div class="stage-header-row">
+                <span class="stage-pill" style="background: #475569;">STAGE 1-1 // ORIGIN LEVEL</span>
+                <span class="expand-toggle-pill">📖 View Story ▼</span>
+              </div>
+              <h3 style="color: #0F172A;">5. Kindergarten (Tadika)</h3>
+              <p><b>School Name:</b> Tadika Al-Hakmah</p>
+              <p><b>Years:</b> 2009 – 2010</p>
+              <p><b>Core Memory:</b> Coloring, nap time, and making my very first friends!</p>
+            </div>
+          </div>
+
+          <div class="school-drawer" onclick="event.stopPropagation()">
+            <div class="drawer-story-box story-only">
+              <b>🖍️ Tadika Al-Hakmah Origin Story:</b> Where Player-1's academic journey officially spawned! Back when my biggest responsibilities were coloring inside the lines with jumbo crayons, singing morning assembly songs, snacking during break time, and wearing a tiny mortarboard hat for my very first kindergarten graduation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: DIPLOMA IN LIBRARY INFORMATICS COURSES (IML254 - IML257) -->
+    <div class="card navy-card">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+        <h2 style="margin: 0; color: #FFFFFF;">📚 Diploma in Library Informatics — Core Courses</h2>
+        <span class="question-tag">UiTM KEDAH IML XP</span>
+      </div>
+      <p style="color: #CBD5E1; margin-bottom: 6px;">Current subjects &amp; student superpowers unlocked in my IML program:</p>
+
+      <div class="xp-grid">
+        <div class="xp-box">
+          <div class="stat-label-line"><span>💻 IML254: Web Content Course</span><span>96%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 96%; background: #1E3A8A;"></div></div>
+        </div>
+
+        <div class="xp-box">
+          <div class="stat-label-line"><span>🗂️ IML255: Subject Cataloging &amp; Classification</span><span>93%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 93%; background: #111111;"></div></div>
+        </div>
+
+        <div class="xp-box">
+          <div class="stat-label-line"><span>🎨 IML256: Multimedia &amp; Digital Publishing</span><span>95%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 95%; background: #EAB308;"></div></div>
+        </div>
+
+        <div class="xp-box">
+          <div class="stat-label-line"><span>🤝 IML257: Libraries &amp; Customers</span><span>94%</span></div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 94%; background: #475569;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: INTERACTIVE ? SCHOOL MYSTERY BLOCKS -->
+    <div class="card white-card">
+      <div style="text-align: center;">
+        <span class="question-tag">? TAP EACH BLOCK TO REVEAL</span>
+        <h2 style="margin-top: 10px; margin-bottom: 4px;">⋆.˚ School &amp; UiTM Kedah Fun Facts</h2>
+        <p style="margin-top: 0; color: #475569;">Click any Mystery `?` Block below to unlock a student confession + earn +100 coins!</p>
+      </div>
+
+      <div class="mystery-grid">
+        <div class="q-fact-box" onclick="revealFact(this, '📑 25+ Browser Tabs:', 'During IML assignment week, my laptop easily has 25+ Chrome tabs open at the exact same time.')">
+          <div class="q-big-mark">?</div>
+          <b>STUDY FACT #1</b>
+        </div>
+
+        <div class="q-fact-box" onclick="revealFact(this, '🎨 IML256 & IML254 Vibes:', 'I always volunteer to design the multimedia layouts or code the website for group projects!')">
+          <div class="q-big-mark">?</div>
+          <b>STUDY FACT #2</b>
+        </div>
+
+        <div class="q-fact-box" onclick="revealFact(this, '🥤 Coke & Iced Milo Fuel:', 'Every 2:00 AM coding session is sponsored by an Ice-Cold Coke or Iced Milo Kaw.')">
+          <div class="q-big-mark">?</div>
+          <b>STUDY FACT #3</b>
+        </div>
+
+        <div class="q-fact-box" onclick="revealFact(this, '🎧 Headphones Mandatory:', 'I cannot write a single line of HTML without NCT, LNGSHOT, or CORTIS playing in my ears.')">
+          <div class="q-big-mark">?</div>
+          <b>STUDY FACT #4</b>
+        </div>
+      </div>
+
+      <!-- BOTTOM TICKER -->
+      <div style="margin-top: 24px; background: #111111; color: #F5F0E6; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 0.88em; text-align: center; border: 2.5px solid #1E3A8A;">
+        ★ MADE WITH CHAOS &amp; LOVE ★ UiTM KEDAH STUDENT ★ DIPLOMA IN LIBRARY INFORMATICS (IML) ★
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CLICK TO EXPAND / COLLAPSE SCHOOL DRAWERS
+    // =========================================================
+    function toggleSchoolDrawer(card) {
+      card.classList.toggle("open");
+      const pill = card.querySelector(".expand-toggle-pill");
+      const hasPhotos = card.getAttribute("data-has-photos") === "true";
+
+      if (pill) {
+        if (card.classList.contains("open")) {
+          pill.textContent = hasPhotos ? "📸 Hide Photos & Story ▲" : "📖 Hide Story ▲";
+        } else {
+          pill.textContent = hasPhotos ? "📸 View Photos & Story ▼" : "📖 View Story ▼";
+        }
+      }
+      boostStudy();
+    }
+
+    // =========================================================
+    // 2. FULL-SCREEN PHOTO LIGHTBOX (CLICK ANY PHOTO TO ZOOM)
+    // =========================================================
+    function openPhotoLightbox(card) {
+      const img = card.querySelector("img");
+      const captionEl = card.querySelector("p");
+
+      if (!img || img.style.display === "none" || !img.complete || img.naturalWidth === 0) {
+        return;
+      }
+
+      document.getElementById("lightboxImg").src = img.src;
+      document.getElementById("lightboxCaption").textContent = captionEl ? captionEl.textContent : "";
+      document.getElementById("photoLightbox").classList.add("active");
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById("photoLightbox").classList.remove("active");
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        closePhotoLightbox();
+      }
+    });
+
+    // =========================================================
+    // 3. GENTLE RETRO STAR & PIXEL SPARKLE FALL
+    // =========================================================
+    function spawnGlitter() {
+      if (document.querySelectorAll(".y2k-flake").length >= 10) return;
+
+      const flake = document.createElement("span");
+      flake.className = "y2k-flake";
+      const items = ["⭐", "✦", "🪙", "✨", "▪"];
+      flake.textContent = items[Math.floor(Math.random() * items.length)];
+
+      let y = -25;
+      let x = Math.random() * window.innerWidth;
+      const speed = 1.0 + Math.random() * 1.3;
+      const drift = (Math.random() - 0.5) * 0.6;
+      let angle = 0;
+      const spin = (Math.random() - 0.5) * 2;
+
+      flake.style.cssText = `
+        position: fixed;
+        left: ${x}px;
+        top: ${y}px;
+        font-size: ${11 + Math.random() * 7}px;
+        color: #F5F0E6;
+        opacity: 0.75;
+        pointer-events: none;
+        z-index: 99999;
+        user-select: none;
+      `;
+      document.body.appendChild(flake);
+
+      function fall() {
+        y += speed;
+        x += drift;
+        angle += spin;
+        flake.style.top = y + "px";
+        flake.style.left = x + "px";
+        flake.style.transform = `rotate(${angle}deg)`;
+
+        if (y < window.innerHeight + 25) {
+          requestAnimationFrame(fall);
+        } else {
+          flake.remove();
+        }
+      }
+      requestAnimationFrame(fall);
+    }
+
+    for (let i = 0; i < 4; i++) {
+      setTimeout(spawnGlitter, i * 350);
+    }
+    setInterval(spawnGlitter, 1300);
+
+    // =========================================================
+    // 4. DIRECT PAGE AUDIO (ALIGNS WITH index.html & about.html)
+    // =========================================================
+    const localBgm = document.getElementById("localBgm");
+    const bgmBtn = document.getElementById("bgmBtn");
+    const allEduVideos = document.querySelectorAll("video");
+
+    localBgm.volume = 0.25;
+    let userPaused = false;
+    let pausedByVideo = false;
+
+    function updateBgmUI() {
+      if (!bgmBtn) return;
+      if (pausedByVideo) {
+        bgmBtn.textContent = "⏸ Paused for Video 🎬";
+        bgmBtn.style.background = "#EAB308";
+        bgmBtn.style.color = "#111111";
+      } else if (!localBgm.paused) {
+        bgmBtn.textContent = "⏸ Pause BGM 🎶";
+        bgmBtn.style.background = "#1E3A8A";
+        bgmBtn.style.color = "#FFFFFF";
+      } else {
+        bgmBtn.textContent = "▶ Play BGM 🎵";
+        bgmBtn.style.background = "#F5F0E6";
+        bgmBtn.style.color = "#111111";
+      }
+    }
+
+    function toggleBGM() {
+      if (localBgm.paused) {
+        userPaused = false;
+        pausedByVideo = false;
+        allEduVideos.forEach(v => { if (!v.paused) v.pause(); });
+        localBgm.volume = 0.25;
+        localBgm.play()
+          .then(updateBgmUI)
+          .catch(() => {
+            alert("Could not find videos/tetris.mp4 — check the file name and folder! 🎵");
+          });
+      } else {
+        userPaused = true;
+        pausedByVideo = false;
+        localBgm.pause();
+        updateBgmUI();
+      }
+    }
+
+    function tryStartBGM(e) {
+      if (e && (e.target.tagName === "VIDEO" || e.target.closest("video"))) return;
+      if (localBgm.paused && !userPaused && !pausedByVideo) {
+        localBgm.volume = 0.25;
+        localBgm.play().then(() => {
+          updateBgmUI();
+          ["click", "keydown", "touchstart", "wheel"].forEach(evt =>
+            document.removeEventListener(evt, tryStartBGM)
+          );
+        }).catch(() => {});
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => tryStartBGM());
+    window.addEventListener("load", () => tryStartBGM());
+    ["click", "keydown", "touchstart", "wheel"].forEach(evt =>
+      document.addEventListener(evt, tryStartBGM)
+    );
+
+    allEduVideos.forEach(vid => {
+      vid.addEventListener("play", () => {
+        allEduVideos.forEach(other => {
+          if (other !== vid && !other.paused) other.pause();
+        });
+        pausedByVideo = true;
+        if (!localBgm.paused) {
+          localBgm.pause();
+        }
+        updateBgmUI();
+      });
+
+      const resumeAfterVideo = () => {
+        const anyPlaying = Array.from(allEduVideos).some(v => !v.paused && !v.ended);
+        if (!anyPlaying && pausedByVideo) {
+          pausedByVideo = false;
+          if (!userPaused && localBgm.paused) {
+            localBgm.volume = 0.25;
+            localBgm.play().then(updateBgmUI).catch(() => {});
+          } else {
+            updateBgmUI();
+          }
+        }
+      };
+
+      vid.addEventListener("pause", resumeAfterVideo);
+      vid.addEventListener("ended", resumeAfterVideo);
+    });
+
+    // =========================================================
+    // 5. POMODORO STUDY TIMER & BOOKSHELF
+    // =========================================================
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+
+    function updatePomoDisplay() {
+      const mins = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const secs = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomoDisplay").textContent = `${mins}:${secs}`;
+    }
+
+    function togglePomo() {
+      const btn = document.getElementById("pomoBtn");
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+        btn.textContent = "▶ Start";
+      } else {
+        btn.textContent = "⏸ Pause";
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomoDisplay();
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            btn.textContent = "▶ Start";
+            alert("⏰ 25 mins done! Time for an Ice-Cold Coke & Iced Milo break!! 🥤✨");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetPomo() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = 25 * 60;
+      document.getElementById("pomoBtn").textContent = "▶ Start";
+      updatePomoDisplay();
+    }
+
+    function bookFact(text) {
+      document.getElementById("bookNote").textContent = text;
+      boostStudy();
+    }
+
+    // =========================================================
+    // 6. INTERACTIVE ? MYSTERY BLOCKS & EXAM ORACLE
+    // =========================================================
+    function revealFact(box, title, text) {
+      if (box.classList.contains("revealed")) return;
+      box.classList.add("revealed");
+      box.innerHTML = `<div style="font-weight: bold; color: #1E3A8A; margin-bottom: 6px;">${title}</div><div style="font-size: 0.88em; line-height: 1.45;">${text}</div>`;
+      boostStudy();
+    }
+
+    const examFortunes = [
+      "\"Dean's List energy is locked in for this semester! 🎓⭐\"",
+      "\"Every question you studied will come out on the paper!! 💯\"",
+      "\"Your groupmates will actually reply on time today 🙌\"",
+      "\"A+ incoming for your IML254 web content project! 💻🔥\"",
+      "\"Treat yourself to canteen nasi lemak + Ice-Cold Coke 🥤\""
+    ];
+    function newExamFortune() {
+      const pick = examFortunes[Math.floor(Math.random() * examFortunes.length)];
+      document.getElementById("examFortune").textContent = pick;
+      boostStudy();
+    }
+
+    // =========================================================
+    // 7. STUDY XP, HUD COINS & FLOATING BACK TO TOP
+    // =========================================================
+    let studyXp = 100;
+    let coins = 26;
+    let score = 9900;
+
+    function boostStudy() {
+      studyXp += 5;
+      coins++;
+      score += 100;
+      document.getElementById("studyXp").textContent = studyXp;
+      document.getElementById("hudCoins").textContent = coins;
+      document.getElementById("hudScore").textContent = String(score).padStart(6, "0");
+
+      for (let i = 0; i < 7; i++) {
+        const burst = document.createElement("div");
+        const icons = ["🎓", "📚", "🪙", "⭐", "1UP"];
+        burst.textContent = icons[Math.floor(Math.random() * icons.length)];
+        burst.style.position = "fixed";
+        burst.style.left = (15 + Math.random() * 70) + "vw";
+        burst.style.top = (25 + Math.random() * 50) + "vh";
+        burst.style.fontSize = "20px";
+        burst.style.fontWeight = "bold";
+        burst.style.color = "#EAB308";
+        burst.style.pointerEvents = "none";
+        burst.style.zIndex = "9999";
+        burst.style.transition = "all 0.85s ease-out";
+        document.body.appendChild(burst);
+
+        setTimeout(() => {
+          burst.style.opacity = "0";
+          burst.style.transform = `translate(${(Math.random() - 0.5) * 130}px, -85px) scale(1.4)`;
+        }, 30);
+        setTimeout(() => burst.remove(), 900);
+      }
+    }
+
+    const backToTopBtn = document.getElementById("backToTopBtn");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 280) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WORLD 1-6 // Alya's Bestie Party & Vault 🎉📸</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       SUPER MARIO RETRO ARCADE + MERRIER PARTY PALETTE
+       ========================================================= */
+    body {
+      background-color: #0F172A !important;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(234, 179, 8, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(244, 63, 94, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        linear-gradient(to right, rgba(245, 240, 230, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 240, 230, 0.06) 1px, transparent 1px) !important;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px !important;
+      font-family: 'Space Mono', monospace !important;
+      color: #111111 !important;
+    }
+
+    ::-webkit-scrollbar { width: 14px; }
+    ::-webkit-scrollbar-track { background: #1E293B; border-left: 3px solid #111111; }
+    ::-webkit-scrollbar-thumb { background: #EAB308; border: 3px solid #111111; }
+    ::-webkit-scrollbar-thumb:hover { background: #FB7185; }
+
+    .container {
+      width: calc(100vw - 536px) !important;
+      max-width: 1220px !important;
+      min-width: 680px !important;
+      margin: 0 auto !important;
+      position: relative;
+      z-index: 2;
+      padding: 18px 0 54px 0;
+    }
+
+    /* =========================================================
+       1. MARIO TOP HUD BAR
+       ========================================================= */
+    .mario-hud {
+      background: #111111;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 12px 18px;
+      border: 3.5px solid #EAB308;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 6px 6px 0px #1E3A8A;
+    }
+
+    .hud-item span {
+      display: block;
+      color: #94A3B8;
+      font-size: 9px;
+      margin-bottom: 4px;
+    }
+
+    /* =========================================================
+       2. HERO BANNER ('Press Start 2P')
+       ========================================================= */
+    .card {
+      background: #F5F0E6 !important;
+      background-image: none !important;
+      border: 3.5px solid #111111 !important;
+      border-radius: 14px !important;
+      box-shadow: 6px 6px 0px #1E3A8A, 10px 10px 0px #111111 !important;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      color: #111111 !important;
+    }
+
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, #1E3A8A 0%, #312E81 55%, #0F172A 100%) !important;
+      color: #F5F0E6 !important;
+      border: 3.5px solid #F5F0E6 !important;
+      box-shadow: 7px 7px 0px #EAB308, 11px 11px 0px #111111 !important;
+      text-align: center;
+      padding-top: 38px !important;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Press Start 2P', monospace !important;
+      font-size: 23px !important;
+      line-height: 1.5;
+      color: #FFFFFF !important;
+      text-shadow: 3px 3px 0px #111111, 5px 5px 0px #E11D48 !important;
+      margin: 10px 0 14px;
+    }
+
+    .floating-sticker {
+      position: absolute;
+      background: #FEF3C7;
+      color: #111111;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      padding: 6px 12px;
+      border: 2.5px solid #111111;
+      border-radius: 999px;
+      box-shadow: 3px 3px 0px #111111;
+      z-index: 5;
+      animation: stickerFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes stickerFloat {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+
+    .banner-marquee {
+      background: #111111;
+      color: #FDE047;
+      border: 2px solid #EAB308;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85em;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 10px;
+    }
+    .banner-marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* =========================================================
+       3. WARP PIPE NAVIGATION BAR
+       ========================================================= */
+    .navbar {
+      background: #1E293B !important;
+      background-image: none !important;
+      border: 3.5px solid #F5F0E6 !important;
+      box-shadow: 6px 6px 0px #1E3A8A, 10px 10px 0px #111111 !important;
+      border-radius: 14px !important;
+      padding: 12px !important;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace !important;
+      font-weight: 700 !important;
+      font-size: 13.5px !important;
+      padding: 8px 14px !important;
+      margin: 4px !important;
+      border: 3px solid #111111 !important;
+      border-radius: 8px !important;
+      box-shadow: 3px 3px 0px #111111 !important;
+      transform: none !important;
+      transition: transform 0.15s ease, background 0.15s ease !important;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px) !important;
+      background: #EAB308 !important;
+      color: #111111 !important;
+    }
+
+    .nav-btn.pink   { background: #F5F0E6 !important; color: #111111 !important; }
+    .nav-btn.lime   { background: #1E3A8A !important; color: #FFFFFF !important; }
+    .nav-btn.blue   { background: #334155 !important; color: #F5F0E6 !important; }
+    .nav-btn.yellow { background: #CBD5E1 !important; color: #111111 !important; }
+    .nav-btn.purple { background: #EAB308 !important; color: #111111 !important; }
+    .nav-btn.orange { background: #E2E8F0 !important; color: #111111 !important; }
+    .nav-btn.cyan   { background: #1E40AF !important; color: #FFFFFF !important; }
+    .nav-btn.mint   { background: #475569 !important; color: #FFFFFF !important; }
+
+    /* =========================================================
+       4. TETRIS BGM + PARTY MODE BAR
+       ========================================================= */
+    .bgm-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, #FEF3C7 0%, #F5F0E6 50%, #FCE7F3 100%);
+      border: 3.5px solid #111111;
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      box-shadow: 6px 6px 0px #1E3A8A, 10px 10px 0px #111111;
+    }
+
+    .cd-disc {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: conic-gradient(#FB7185, #FDE047, #38BDF8, #1E3A8A, #FB7185);
+      border: 2.5px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: spinSlow 4s linear infinite;
+    }
+
+    .cd-disc::after {
+      content: "";
+      width: 13px;
+      height: 13px;
+      background: #F5F0E6;
+      border: 2px solid #111111;
+      border-radius: 50%;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       5. BIGGER 3D VINYL JUKEBOX & COVERFLOW POLAROIDS
+          (friends/img1.jpeg .. friends/img26.jpeg)
+       ========================================================= */
+    .jukebox-vault {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(234, 179, 8, 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 20% 20%, rgba(244, 63, 94, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 35%, #1E3A8A 0%, #0F172A 88%);
+      border: 4px solid #F5F0E6;
+      border-radius: 22px;
+      padding: 22px 20px 26px;
+      margin-bottom: 30px;
+      box-shadow: 8px 8px 0px #EAB308, 13px 13px 0px #111111;
+      color: #F5F0E6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .jukebox-top-bar {
+      background: #111111;
+      border: 3px solid #EAB308;
+      border-radius: 14px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      box-shadow: 4px 4px 0px #FB7185;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      margin-left: 8px;
+    }
+    .eq-bars span {
+      width: 4px;
+      background: #EAB308;
+      border-radius: 2px;
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; height: 14px; background: #FB7185; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.3s; height: 8px; background: #38BDF8; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.45s; height: 16px; background: #EAB308; }
+    .eq-bars span:nth-child(5) { animation-delay: 0.2s; height: 10px; background: #A3E635; }
+
+    @keyframes eqBounce {
+      0%   { height: 4px; }
+      100% { height: 16px; }
+    }
+
+    /* TALLER STAGE FOR BIGGER POLAROIDS */
+    .coverflow-stage {
+      position: relative;
+      width: 100%;
+      height: 465px;
+      perspective: 1450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .vinyl-backdrop {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 45deg, rgba(255,255,255,0.1) 0deg, transparent 40deg, rgba(255,255,255,0.1) 180deg, transparent 220deg),
+        repeating-radial-gradient(circle at center, #090D16 0px, #090D16 4px, #1E293B 5px, #090D16 7px);
+      border: 4px solid #EAB308;
+      box-shadow: 0 0 45px rgba(234, 179, 8, 0.5), inset 0 0 25px rgba(0,0,0,0.85);
+      z-index: 1;
+      animation: spinSlow 8s linear infinite;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl-backdrop::after {
+      content: "BESTIE LP";
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FDE047 0%, #FB7185 100%);
+      color: #111111;
+      border: 3px solid #111111;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 18px;
+      right: 14%;
+      width: 130px;
+      height: 12px;
+      background: linear-gradient(180deg, #FFFFFF, #CBD5E1);
+      border: 2.5px solid #111111;
+      border-radius: 99px;
+      transform-origin: right center;
+      transform: rotate(-28deg);
+      z-index: 4;
+      box-shadow: 3px 3px 0px #111111;
+      pointer-events: none;
+      transition: transform 0.4s ease;
+    }
+
+    .tonearm::before {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: -9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #EAB308;
+      border: 3px solid #111111;
+    }
+
+    /* BIGGER CHUNKIER POLAROID CARDS IN 3D STAGE */
+    .coverflow-card {
+      position: absolute;
+      width: 315px;
+      background: #FFFDF7;
+      border: 3.5px solid #111111;
+      border-radius: 16px;
+      padding: 12px 12px 16px 12px;
+      box-shadow: 7px 7px 0px #111111;
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.25s ease;
+      color: #111111;
+    }
+
+    .coverflow-card.is-active {
+      box-shadow: 0 0 0 4px #EAB308, 0 20px 38px rgba(0, 0, 0, 0.55), 11px 11px 0px #111111;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+    }
+
+    .coverflow-card.is-active:hover {
+      transform: translateX(0px) translateZ(105px) scale(1.04) !important;
+    }
+
+    .coverflow-card img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 11px;
+      border: 2.5px solid #111111;
+      display: block;
+      background: #0F172A;
+      pointer-events: none;
+    }
+
+    .cf-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+
+    .cf-track-pill {
+      background: #1E3A8A;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .jukebox-deck-controls {
+      margin-top: 16px;
+      background: #111111;
+      border: 3px solid #F5F0E6;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .track-scrubber {
+      flex: 1;
+      min-width: 160px;
+      accent-color: #EAB308;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       6. CAMCORDER VIDEO WALL (vid1.mp4 .. vid4.mp4)
+       ========================================================= */
+    .camcorder-vault {
+      background:
+        radial-gradient(#F472B6 1.5px, transparent 1.5px),
+        radial-gradient(#FACC15 1.5px, #FFFDF7 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      border: 3.5px solid #111111;
+      border-radius: 20px;
+      padding: 24px 22px 28px;
+      margin-bottom: 30px;
+      box-shadow: 7px 7px 0px #1E3A8A, 12px 12px 0px #111111;
+    }
+
+    .camcorder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .camcorder-grid { grid-template-columns: 1fr; }
+    }
+
+    .cam-monitor {
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+      border: 3.5px solid #111111;
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 6px 6px 0px #EAB308, 9px 9px 0px #111111;
+      color: #F5F0E6;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+    }
+
+    .cam-monitor:hover {
+      transform: translateY(-5px) scale(1.018);
+      box-shadow: 8px 8px 0px #FB7185, 12px 12px 0px #111111;
+    }
+
+    .cam-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 4px 6px 9px 6px;
+      color: #EAB308;
+    }
+
+    .rec-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 0 8px #EF4444;
+      margin-right: 5px;
+      animation: recBlink 1s steps(2, start) infinite;
+    }
+
+    @keyframes recBlink {
+      to { visibility: hidden; }
+    }
+
+    .cam-screen-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 3px solid #EAB308;
+      background: #000000;
+    }
+
+    .cam-screen-wrap video {
+      width: 100%;
+      height: 335px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .cam-screen-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(234,179,8,0.6) 14px, transparent 14px) 10px 10px / 100% 2px no-repeat,
+        linear-gradient(to bottom, rgba(234,179,8,0.6) 14px, transparent 14px) 10px 10px / 2px 100% no-repeat,
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      pointer-events: none;
+    }
+
+    .cam-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 0 4px;
+      font-size: 0.86em;
+    }
+
+    /* =========================================================
+       7. BIGGER POLAROIDS FOR VIP INNER CIRCLE & SQUAD CARDS!
+       ========================================================= */
+    .squad-roster-card {
+      position: relative;
+      background-color: #FFFBEB !important;
+      background-image:
+        radial-gradient(#FB7185 2px, transparent 2px),
+        radial-gradient(#38BDF8 2px, transparent 2px),
+        radial-gradient(#EAB308 2px, transparent 2px),
+        linear-gradient(180deg, #FEF3C7 0%, #FFFDF7 45%, #FCE7F3 100%) !important;
+      background-size: 48px 48px, 48px 48px, 48px 48px, 100% 100% !important;
+      background-position: 0 0, 16px 24px, 32px 10px, 0 0 !important;
+      border: 4px solid #111111 !important;
+      border-radius: 22px !important;
+      padding: 46px 24px 30px !important;
+      box-shadow: 8px 8px 0px #FB7185, 13px 13px 0px #111111 !important;
+      overflow: hidden;
+    }
+
+    .party-bunting {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: repeating-linear-gradient(
+        90deg,
+        #EAB308 0 24px,
+        #FB7185 24px 48px,
+        #38BDF8 48px 72px,
+        #A3E635 72px 96px
+      );
+      clip-path: polygon(
+        0 0, 100% 0,
+        100% 35%, 96% 100%, 92% 35%, 88% 100%, 84% 35%, 80% 100%, 76% 35%, 72% 100%, 68% 35%,
+        64% 100%, 60% 35%, 56% 100%, 52% 35%, 48% 100%, 44% 35%, 40% 100%, 36% 35%, 32% 100%,
+        28% 35%, 24% 100%, 20% 35%, 16% 100%, 12% 35%, 8% 100%, 4% 35%, 0 100%
+      );
+      border-bottom: 2px solid #111111;
+      z-index: 3;
+    }
+
+    .section-ribbon {
+      display: inline-block;
+      background: linear-gradient(90deg, #111111 0%, #1E3A8A 100%);
+      color: #FDE047;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      padding: 10px 16px;
+      border: 3px solid #111111;
+      border-radius: 999px;
+      box-shadow: 4px 4px 0px #FB7185;
+      margin-bottom: 14px;
+    }
+
+    /* 3 BIGGER VIP POLAROIDS */
+    .vip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    /* BIG 2x2 POLAROID GRID FOR SQUAD CARDS (INSTEAD OF TINY 4-COL) */
+    .squad-four-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 960px) {
+      .vip-grid { grid-template-columns: 1fr; }
+      .squad-four-grid { grid-template-columns: 1fr; }
+    }
+
+    /* CHUNKIER, BIGGER POLAROID FRAME */
+    .bestie-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 3.5px solid #111111;
+      border-radius: 18px;
+      padding: 14px 14px 18px 14px;
+      box-shadow: 7px 7px 0px #111111;
+      cursor: pointer;
+      text-align: left;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+      animation: partyCardFloat 3.6s ease-in-out infinite;
+    }
+
+    .bestie-card:nth-child(1) { transform: rotate(-1.6deg); background: #FFFBEB; }
+    .bestie-card:nth-child(2) { transform: rotate(1.5deg);  background: #F0F9FF; animation-delay: 0.4s; }
+    .bestie-card:nth-child(3) { transform: rotate(-1.3deg); background: #FFF1F2; animation-delay: 0.8s; }
+    .bestie-card:nth-child(4) { transform: rotate(1.7deg);  background: #F7FEE7; animation-delay: 1.2s; }
+
+    @keyframes partyCardFloat {
+      0%, 100% { translate: 0px 0px; }
+      50%      { translate: 0px -6px; }
+    }
+
+    .bestie-card::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 76px;
+      height: 18px;
+      background: rgba(251, 113, 133, 0.92);
+      border: 2px solid #111111;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .bestie-card:nth-child(even)::before {
+      background: rgba(234, 179, 8, 0.95);
+      transform: translateX(-50%) rotate(3deg);
+    }
+
+    .card-corner-charm {
+      position: absolute;
+      top: -13px;
+      right: -10px;
+      font-size: 22px;
+      filter: drop-shadow(2px 2px 0px #111111);
+      z-index: 6;
+      pointer-events: none;
+      animation: charmWiggle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes charmWiggle {
+      0%, 100% { transform: rotate(-10deg) scale(1); }
+      50%      { transform: rotate(12deg) scale(1.15); }
+    }
+
+    .bestie-card:hover {
+      animation-play-state: paused;
+      box-shadow: 9px 9px 0px #FB7185, 14px 14px 0px #111111;
+      z-index: 25;
+    }
+
+    /* BIGGER VIP PORTRAITS (350px TALL) */
+    .vip-grid .bestie-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      object-position: center 18%;
+      border-radius: 12px;
+      border: 3px solid #111111;
+      display: block;
+    }
+
+    /* BIGGER SQUAD PORTRAITS (310px TALL) */
+    .squad-four-grid .bestie-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 12px;
+      border: 3px solid #111111;
+      display: block;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: #1E3A8A;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7.5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+      margin-bottom: 6px;
+    }
+
+    .secret-bio-hint {
+      display: inline-block;
+      margin-top: 7px;
+      background: #FEF08A;
+      border: 2px solid #111111;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.78em;
+      font-weight: 700;
+      color: #111111;
+      box-shadow: 2px 2px 0px #111111;
+    }
+
+    .bestie-card:hover .secret-bio-hint {
+      background: #FB7185;
+      color: #FFFFFF;
+    }
+
+    /* =========================================================
+       FULL-SCREEN LIGHTBOX & BESTIE DOSSIER MODAL
+       ========================================================= */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(4px);
+      z-index: 100000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-overlay.active {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      background: #F5F0E6;
+      border: 4px solid #111111;
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 880px;
+      width: 92vw;
+      max-height: 92vh;
+      box-shadow: 10px 10px 0px #EAB308;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-header {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2.5px dashed #111111;
+    }
+
+    .lightbox-title {
+      font-weight: bold;
+      font-size: 0.95em;
+      background: #EAB308;
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 8px;
+      padding: 4px 12px;
+    }
+
+    .lightbox-media-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .lightbox-media-wrap img,
+    .lightbox-media-wrap video {
+      max-width: 100%;
+      max-height: 70vh;
+      border: 3px solid #111111;
+      border-radius: 10px;
+      background: #111111;
+      object-fit: contain;
+    }
+
+    .bio-modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      width: 100%;
+      align-items: center;
+      text-align: left;
+    }
+
+    @media (max-width: 720px) {
+      .bio-modal-grid { grid-template-columns: 1fr; }
+    }
+
+    .bio-modal-grid img {
+      width: 100%;
+      max-height: 56vh;
+      object-fit: cover;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      box-shadow: 5px 5px 0px #1E3A8A;
+    }
+
+    .bio-dossier-card {
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 5px 5px 0px #111111;
+    }
+
+    /* =========================================================
+       LEFT & RIGHT MARIO ARCADE SIDEBARS
+       ========================================================= */
+    .side-chaos-left,
+    .side-chaos-right {
+      position: fixed;
+      top: 18px;
+      width: 245px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .side-chaos-left { left: 18px; }
+    .side-chaos-right { right: 18px; }
+
+    .side-sticker-box {
+      background: #F5F0E6;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 13px 12px;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      color: #111111;
+      font-size: 0.9em;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .side-sticker-box:hover {
+      transform: rotate(0deg) scale(1.04) !important;
+      z-index: 30;
+    }
+
+    .photobooth-strip {
+      background: #111111;
+      color: #F5F0E6;
+      border: 3px solid #F5F0E6;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 5px 5px 0px #EAB308;
+      text-align: center;
+      transform: rotate(-2deg);
+    }
+
+    .booth-frames {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin: 7px 0;
+    }
+
+    .booth-cell {
+      background: #EAB308;
+      color: #111111;
+      border-radius: 6px;
+      padding: 6px 4px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    .bestie-stamp {
+      background: #EAB308;
+      border: 3px dashed #111111;
+      outline: 3px solid #F5F0E6;
+      padding: 11px 10px;
+      box-shadow: 5px 5px 0px #111111;
+      color: #111111;
+      font-weight: bold;
+      text-align: center;
+      transform: rotate(2.5deg);
+      font-size: 0.88em;
+    }
+
+    .win98-popup {
+      background: #E2E8F0;
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      color: #111111;
+      font-size: 0.88em;
+      text-align: left;
+      transform: rotate(-2deg);
+    }
+
+    .win98-bar {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-weight: bold;
+      padding: 5px 9px;
+      border-bottom: 2.5px solid #111111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .win98-x {
+      background: #F5F0E6;
+      color: #111111;
+      border: 1.5px solid #111111;
+      font-weight: bold;
+      padding: 1px 7px;
+      cursor: pointer;
+    }
+
+    .sticky-note {
+      background: #FEF3C7;
+      border: 3px solid #111111;
+      border-top: 11px solid #1E3A8A;
+      padding: 11px 12px;
+      box-shadow: 5px 5px 0px #111111;
+      text-align: left;
+      font-size: 0.84em;
+      transform: rotate(2deg);
+    }
+
+    .todo-item {
+      cursor: pointer;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(17, 17, 17, 0.35);
+      user-select: none;
+    }
+
+    .chaos-receipt {
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-top: 7px dashed #111111;
+      border-bottom: 7px dashed #111111;
+      padding: 11px 10px;
+      box-shadow: 5px 5px 0px #475569;
+      font-family: "Courier New", monospace;
+      font-size: 0.83em;
+      line-height: 1.45;
+      text-align: left;
+      color: #111111;
+      transform: rotate(-1.5deg);
+    }
+
+    .mini-action-btn {
+      margin-top: 6px;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0px #111111;
+      font-size: 0.85em;
+    }
+
+    .mini-action-btn:hover {
+      background: #EAB308;
+      color: #111111;
+    }
+
+    .mini-action-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    #backToTopBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 268px;
+      background: #EAB308;
+      color: #111111;
+      border: 3px solid #111111;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px #111111;
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #backToTopBtn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .container { width: 94vw !important; min-width: auto !important; }
+      .side-chaos-left, .side-chaos-right { display: none; }
+      #backToTopBtn { right: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STANDALONE TETRIS BACKGROUND MUSIC (videos/tetris.mp4 AT 25% VOL) -->
+  <audio id="localBgm" loop preload="auto" src="videos/tetris.mp4"></audio>
+
+  <!-- FULL-SCREEN LIGHTBOX / VIDEO CINEMA / BESTIE BIO MODAL -->
+  <div id="lightboxModal" class="lightbox-overlay" onclick="closeLightbox()">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <div class="lightbox-header">
+        <span id="lightboxTitle" class="lightbox-title">📸 Bestie Memory</span>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" class="mini-action-btn" style="margin-top: 0;" onclick="stepLightbox(-1)">◀ Prev</button>
+          <button type="button" class="mini-action-btn" style="margin-top: 0;" onclick="stepLightbox(1)">Next ▶</button>
+          <button type="button" class="mini-action-btn" style="margin-top: 0; background: #EAB308; color: #111111;" onclick="closeLightbox()">✖ Close</button>
+        </div>
+      </div>
+      <div class="lightbox-media-wrap" id="lightboxMediaWrap"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LEFT MARGIN: BESTIE PHOTOBOOTH & INNER CIRCLE
+       ========================================================= -->
+  <div class="side-chaos-left">
+    <div class="photobooth-strip">
+      <div style="font-size: 0.78em; color: #EAB308; font-weight: bold; letter-spacing: 1px;">📸 PURIKURA BOOTH</div>
+      <div class="booth-frames">
+        <div class="booth-cell" style="background: #F5F0E6;">✌️💖</div>
+        <div class="booth-cell" style="background: #CBD5E1;">🫶✨</div>
+        <div class="booth-cell" style="background: #EAB308;">🤪🔥</div>
+        <div class="booth-cell" style="background: #FEF3C7;">👑🎀</div>
+      </div>
+      <div style="font-size: 0.76em; color: #EAB308; font-weight: bold;">BESTIES 4EVER • EST. DAY 1</div>
+    </div>
+
+    <div class="side-sticker-box" style="background: #E2E8F0; transform: rotate(2deg);">
+      <div style="font-weight: bold;">⭐ BESTIE SPOTLIGHT</div>
+      <div id="bestieShoutout" style="background: #FFFDF7; border: 2px solid #111; border-radius: 8px; padding: 8px; margin: 8px 0; font-weight: bold; font-size: 0.9em; color: #1E3A8A;">
+        "Najwa, Awa &amp; Hasya = Unbeatable Trio 💖"
+      </div>
+      <button type="button" class="mini-action-btn" onclick="spinBestie()">Next Bestie ✨</button>
+    </div>
+
+    <div class="bestie-stamp">
+      <div style="font-size: 0.75em; letter-spacing: 1px;">★ CERTIFIED SQUAD ★</div>
+      <div style="font-size: 1.35em; margin: 3px 0;">👯‍♀️💫🥂</div>
+      <div>HS ➔ UiTM GANG</div>
+      <div style="font-size: 0.78em; margin-top: 2px;">26 PICS + 4 REELS!</div>
+    </div>
+
+    <div class="side-sticker-box" style="background: #FEF3C7; transform: rotate(-2deg);">
+      <div style="font-weight: bold;">💖 SQUAD AURA: <span id="squadAura">999</span>%</div>
+      <button type="button" class="mini-action-btn" style="background: #EAB308; color: #111111;" onclick="boostSquad()">Hype Besties 🔥</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RIGHT MARGIN: SUPPER GANG & GROUP CHAT
+       ========================================================= -->
+  <div class="side-chaos-right">
+    <div class="win98-popup">
+      <div class="win98-bar">
+        <span>📱 BESTIE_OTW.EXE</span>
+        <button type="button" class="win98-x" onclick="alert('Translation: Still putting on lip tint & picking shoes 😂💄')">?</button>
+      </div>
+      <div style="padding: 10px; text-align: center; font-weight: bold; line-height: 1.4;">
+        GROUP CHAT ALERT:<br>
+        "I'm 5 mins away!!" (Sent from bed 20 mins ago) 💀✨
+        <br>
+        <button type="button" class="mini-action-btn" style="margin-top: 7px;" onclick="boostSquad()">Spill Tea ☕</button>
+      </div>
+    </div>
+
+    <div class="sticky-note">
+      <div style="font-weight: bold; margin-bottom: 5px;">📌 BESTIE QUESTS (TAP!):</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">✅ 2AM Roommate Deep Talks</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">✅ Late-Night UiTM Supper</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">⬜ Matching Photobooth Strip</div>
+      <div class="todo-item" onclick="this.style.textDecoration='line-through'">⬜ Graduate Together 🎓✨</div>
+    </div>
+
+    <div class="chaos-receipt">
+      <div style="text-align: center; font-weight: bold; border-bottom: 1.5px dashed #111; padding-bottom: 4px; margin-bottom: 5px;">
+        🧾 2AM SUPPER RECEIPT
+      </div>
+      <div>2x Roti Tisu Crispy ... RM8</div>
+      <div>4x Teh Ais Kaw ....... RM12</div>
+      <div>26x Bestie Snapshots . GOLD</div>
+      <div>4x Chaos Cam Clips ... LIVE</div>
+      <div style="border-top: 1.5px dashed #111; margin-top: 5px; padding-top: 4px; font-weight: bold; text-align: right;">
+        THERAPY COST: RM0 ★
+      </div>
+    </div>
+
+    <div class="side-sticker-box" style="background: #E2E8F0; transform: rotate(-2deg);">
+      <div style="font-weight: bold;">🔮 HANGOUT ORACLE</div>
+      <div id="friendFortune" style="font-size: 0.84em; margin: 6px 0; font-style: italic;">"Spontaneous makan-makan &amp; photo dump session incoming!"</div>
+      <button type="button" class="mini-action-btn" style="background: #EAB308; color: #111111;" onclick="newFriendFortune()">Ask Oracle ✨</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CENTER CONTAINER
+       ========================================================= -->
+  <div class="container">
+    <!-- 1. MARIO TOP HUD BAR -->
+    <div class="mario-hud">
+      <div class="hud-item">
+        <span>PLAYER</span>
+        ALYA
+      </div>
+      <div class="hud-item">
+        <span>AURA</span>
+        <b id="hudScore">099999</b>
+      </div>
+      <div class="hud-item">
+        <span>VAULT</span>
+        📸 26 + 🎥 4
+      </div>
+      <div class="hud-item">
+        <span>WORLD</span>
+        1-6 FRIENDS
+      </div>
+      <div class="hud-item">
+        <span>STATUS</span>
+        BESTIES 4L
+      </div>
+    </div>
+
+    <!-- 2. HERO BANNER ('Press Start 2P') -->
+    <div class="card hero-banner">
+      <div class="floating-sticker" style="top: 12px; left: 16px;">👯‍♀️ RIDE OR DIES</div>
+      <div class="floating-sticker" style="top: 12px; right: 16px; background: #FB7185; color: #FFFFFF;">🎉 BESTIE FIESTA</div>
+
+      <h1>📸 MY FRIEND ARCHIVE 📸</h1>
+
+      <div class="banner-marquee">
+        <div class="banner-marquee-track">
+          NAJWA • AWA • HASYA ✦ HIGH SCHOOL BESTIES ✦ UiTM SUPPER GANG ✦ CLOSE FRIEND ✦ BEST ROOMIE EVER ✦ SPIN THE 3D VINYL CAROUSEL (26 PICS) + 4 CAMCORDER CLIPS! ✦
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. WARP PIPE NAVIGATION MENU -->
+    <div class="navbar">
+      <a href="index.html" class="nav-btn pink">🏠 Home</a>
+      <a href="about.html" class="nav-btn lime">✨ About Me</a>
+      <a href="education.html" class="nav-btn blue">📓 Education</a>
+      <a href="experiences.html" class="nav-btn yellow">🎟️ Experiences</a>
+      <a href="family.html" class="nav-btn purple">🧲 Family</a>
+      <a href="friends.html" class="nav-btn orange">📸 Friends</a>
+      <a href="personalinterest.html" class="nav-btn cyan">🕹️ Interests</a>
+      <a href="captures.html" class="nav-btn mint">🎞️ Captures</a>
+    </div>
+
+    <!-- 4. TETRIS BGM + PARTY CONFETTI CONTROL BAR -->
+    <div class="bgm-strip">
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <div class="cd-disc"></div>
+        <div>
+          <div style="font-weight: bold; font-size: 0.94em;">💿 Bestie Hangout Soundtrack: Tetris Theme (25% Vol)</div>
+          <div style="font-size: 0.82em; color: #334155;">Spin the 3D Vinyl Stage, hover camcorders to unmute, or throw confetti!</div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="mini-action-btn" style="margin-top: 0; background: #FB7185; color: #FFFFFF;" onclick="boostSquad()">🎉 Throw Confetti</button>
+        <button type="button" id="bgmBtn" class="mini-action-btn" style="margin-top: 0; background: #EAB308; color: #111111;" onclick="toggleBGM()">▶ Play Tetris 🎵</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         5. BIGGER 3D VINYL JUKEBOX & COVERFLOW STAGE
+            (ALL 26 FRIEND PHOTOS: friends/img1.jpeg .. img26.jpeg)
+         ========================================================= -->
+    <div class="jukebox-vault">
+      <div class="jukebox-top-bar">
+        <div>
+          <div style="font-family: 'Press Start 2P', monospace; font-size: 10px; color: #EAB308; display: flex; align-items: center;">
+            💿 3D BESTIE VINYL COVERFLOW (26 TRACKS)
+            <span class="eq-bars"><span></span><span></span><span></span><span></span><span></span></span>
+          </div>
+          <div style="font-size: 0.8em; color: #CBD5E1; margin-top: 4px;">Drag, scroll wheel, or click side records to spin • Click center Polaroid to zoom!</div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="autoSpinBtn" class="mini-action-btn" style="margin-top: 0; background: #EAB308; color: #111111;" onclick="toggleAutoSpin()">🔄 Auto-Spin: ON</button>
+          <button type="button" class="mini-action-btn" style="margin-top: 0;" onclick="shuffleCoverflow()">🔀 Shuffle LP</button>
+        </div>
+      </div>
+
+      <!-- 3D STAGE WITH SPINNING VINYL & TONEARM -->
+      <div class="coverflow-stage" id="coverflowStage">
+        <div class="vinyl-backdrop" id="vinylRecord"></div>
+        <div class="tonearm" id="tonearmNeedle"></div>
+      </div>
+
+      <!-- JUKEBOX SCRUBBER & STEP CONTROLS -->
+      <div class="jukebox-deck-controls">
+        <button type="button" class="mini-action-btn" style="margin-top: 0;" onclick="moveCoverflow(-1)">◀ Prev Track</button>
+        <input type="range" id="trackScrubber" class="track-scrubber" min="0" max="25" value="0" oninput="jumpToCoverflow(Number(this.value))">
+        <span id="trackCounterLabel" style="font-family: 'Press Start 2P', monospace; font-size: 9px; color: #EAB308;">TRACK 01 / 26</span>
+        <button type="button" class="mini-action-btn" style="margin-top: 0;" onclick="moveCoverflow(1)">Next Track ▶</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         6. RETRO HANDHELD CAMCORDER REELS
+            (4 VIDEOS: friends/vid1.mp4 .. friends/vid4.mp4)
+         ========================================================= -->
+    <div class="camcorder-vault">
+      <div style="text-align: center;">
+        <div class="section-ribbon">🎥 CHAOS CAMCORDER REELS (4 CLIPS) 🎥</div>
+        <div style="font-weight: bold; font-size: 1.02em;">Hover any monitor to unmute audio • Click to watch in full-screen theater!</div>
+      </div>
+
+      <div class="camcorder-grid">
+        <!-- VID 1 -->
+        <div class="cam-monitor" onmouseenter="previewCamAudio(this, true)" onmouseleave="previewCamAudio(this, false)" onclick="openVideoLightbox('friends/vid1.mp4', '🎥 CAM CLIP #01 — Core Bestie Chaos')">
+          <div class="cam-hud-top">
+            <span><span class="rec-dot"></span>REC • TAPE 01</span>
+            <span>🔋100% • 🔊 HOVER</span>
+          </div>
+          <div class="cam-screen-wrap">
+            <video src="friends/vid1.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <div class="cam-footer-bar">
+            <span style="font-weight: bold;">Bestie Chaos Tape #01 ✨</span>
+            <span style="background: #EAB308; color: #111; padding: 2px 8px; border-radius: 5px; font-weight: bold;">🔍 Theater</span>
+          </div>
+        </div>
+
+        <!-- VID 2 -->
+        <div class="cam-monitor" onmouseenter="previewCamAudio(this, true)" onmouseleave="previewCamAudio(this, false)" onclick="openVideoLightbox('friends/vid2.mp4', '🎥 CAM CLIP #02 — Unfiltered Laughs')">
+          <div class="cam-hud-top">
+            <span><span class="rec-dot"></span>REC • TAPE 02</span>
+            <span>🔋100% • 🔊 HOVER</span>
+          </div>
+          <div class="cam-screen-wrap">
+            <video src="friends/vid2.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <div class="cam-footer-bar">
+            <span style="font-weight: bold;">Unfiltered Laughs #02 😂</span>
+            <span style="background: #EAB308; color: #111; padding: 2px 8px; border-radius: 5px; font-weight: bold;">🔍 Theater</span>
+          </div>
+        </div>
+
+        <!-- VID 3 -->
+        <div class="cam-monitor" onmouseenter="previewCamAudio(this, true)" onmouseleave="previewCamAudio(this, false)" onclick="openVideoLightbox('friends/vid3.mp4', '🎥 CAM CLIP #03 — Hangout Shenanigans')">
+          <div class="cam-hud-top">
+            <span><span class="rec-dot"></span>REC • TAPE 03</span>
+            <span>🔋100% • 🔊 HOVER</span>
+          </div>
+          <div class="cam-screen-wrap">
+            <video src="friends/vid3.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <div class="cam-footer-bar">
+            <span style="font-weight: bold;">Hangout Shenanigans #03 🔥</span>
+            <span style="background: #EAB308; color: #111; padding: 2px 8px; border-radius: 5px; font-weight: bold;">🔍 Theater</span>
+          </div>
+        </div>
+
+        <!-- VID 4 -->
+        <div class="cam-monitor" onmouseenter="previewCamAudio(this, true)" onmouseleave="previewCamAudio(this, false)" onclick="openVideoLightbox('friends/vid4.mp4', '🎥 CAM CLIP #04 — Forever Memory')">
+          <div class="cam-hud-top">
+            <span><span class="rec-dot"></span>REC • TAPE 04</span>
+            <span>🔋100% • 🔊 HOVER</span>
+          </div>
+          <div class="cam-screen-wrap">
+            <video src="friends/vid4.mp4" autoplay loop muted playsinline></video>
+          </div>
+          <div class="cam-footer-bar">
+            <span style="font-weight: bold;">Forever Memory #04 💖</span>
+            <span style="background: #EAB308; color: #111; padding: 2px 8px; border-radius: 5px; font-weight: bold;">🔍 Theater</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         7. BIGGER VIP INNER CIRCLE & SQUAD POLAROIDS!
+         ========================================================= -->
+    <div class="squad-roster-card">
+      <div class="party-bunting"></div>
+
+      <div style="text-align: center;">
+        <div class="section-ribbon">🎉 VIP INNER CIRCLE: MY 3 CLOSEST FRIENDS 🎉</div>
+        <div style="font-weight: bold; margin-bottom: 22px; font-size: 1.04em;">
+          My day-ones, my soulmates, my ride-or-dies!! (Tap any Polaroid for secret note 💌)
+        </div>
+      </div>
+
+      <div class="vip-grid">
+        <div class="bestie-card tilt-3d" onclick="openBestieBio(0)">
+          <span class="card-corner-charm">💖</span>
+          <img src="images/bestie1.jpeg" alt="Bestie 1">
+          <div style="margin-top: 12px;">
+            <span class="role-badge" style="background: #FB7185; color: #FFFFFF;">💖 DAY-ONE #1</span>
+            <div style="font-weight: bold; font-size: 1.05em;">1. Najwa</div>
+            <div style="font-size: 0.85em; color: #334155;">Soulmate #1 💖</div>
+            <span class="secret-bio-hint">💌 Tap for note</span>
+          </div>
+        </div>
+
+        <div class="bestie-card tilt-3d" onclick="openBestieBio(1)">
+          <span class="card-corner-charm">✨</span>
+          <img src="images/bestie2.jpeg" alt="Bestie 2">
+          <div style="margin-top: 12px;">
+            <span class="role-badge" style="background: #1E3A8A; color: #FFFFFF;">✨ DAY-ONE #2</span>
+            <div style="font-weight: bold; font-size: 1.05em;">2. Awa</div>
+            <div style="font-size: 0.85em; color: #334155;">Soulmate #2 ✨</div>
+            <span class="secret-bio-hint">💌 Tap for note</span>
+          </div>
+        </div>
+
+        <div class="bestie-card tilt-3d" onclick="openBestieBio(2)">
+          <span class="card-corner-charm">🦋</span>
+          <img src="images/bestie33.jpeg" alt="Bestie 3">
+          <div style="margin-top: 12px;">
+            <span class="role-badge" style="background: #EAB308; color: #111111;">🦋 DAY-ONE #3</span>
+            <div style="font-weight: bold; font-size: 1.05em;">3. Hasya</div>
+            <div style="font-size: 0.85em; color: #334155;">Soulmate #3 🦋</div>
+            <span class="secret-bio-hint">💌 Tap for note</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <div class="section-ribbon">🎊 SCHOOL, UiTM &amp; ROOMMATE SQUAD 🎓</div>
+      </div>
+
+      <div class="squad-four-grid">
+        <div class="bestie-card tilt-3d" onclick="openBestieBio(3)">
+          <span class="card-corner-charm">📓</span>
+          <img src="images/highschool.jpeg" alt="High School Friends">
+          <div style="margin-top: 12px;">
+            <span class="role-badge">🏫 SMK ERA</span>
+            <div style="font-weight: bold; font-size: 1.02em;">HS Besties 📓</div>
+            <div style="font-size: 0.84em; color: #334155;">Survived school together!</div>
+            <span class="secret-bio-hint">💌 Tap for note</span>
+          </div>
+        </div>
+
+        <div class="bestie-card tilt-3d" onclick="openBestieBio(4)">
+          <span class="card-corner-charm">🎓</span>
+          <img src="images/unigang.jpeg" alt="Uni Friends">
+          <div style="margin-top: 12px;">
+            <span class="role-badge" style="background: #FB7185; color: #FFF;">🎓 UiTM KEDAH</span>
+            <div style="font-weight: bold; font-size: 1.02em;">UiTM Gang 🎓</div>
+            <div style="font-size: 0.84em; color: #334155;">Assignment &amp; supper squad</div>
+            <span class="secret-bio-hint">💌 Tap for note</span>
+          </div>
+        </div>
+
+        <div class="bestie-card tilt-3d" onclick="openBestieBio(5)">
+          <span class="card-corner-charm">💕</span>
+          <img src="images/closefriend.jpeg" alt="Close Friend">
+          <div style="margin-top: 12px;">
+            <span class="role-badge">💕 SPECIAL BOND</span>
+            <div style="font-weight: bold; font-size: 1.02em;">Close Friend 💕</div>
+            <div style="font-size: 0.84em; color: #334155;">Certified bestie vibes</div>
+            <span class="secret-bio-hint">💌 Tap for note</span>
+          </div>
+        </div>
+
+        <div class="bestie-card tilt-3d" onclick="openBestieBio(6)">
+          <span class="card-corner-charm">🏠</span>
+          <img src="images/roommate.jpeg" alt="Roommate">
+          <div style="margin-top: 12px;">
+            <span class="role-badge" style="background: #EAB308; color: #111;">🛏️ ROOMIE #1</span>
+            <div style="font-weight: bold; font-size: 1.02em;">Best Roomie 🏠✨</div>
+            <div style="font-size: 0.84em; color: #334155;">2AM talks &amp; snack sharer</div>
+            <span class="secret-bio-hint">💌 Tap for note</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM TICKER -->
+      <div style="margin-top: 28px; background: #111111; color: #FDE047; padding: 11px; border-radius: 12px; font-weight: bold; font-size: 0.86em; text-align: center; border: 3px solid #FB7185;">
+        🎉 MADE WITH CHAOS &amp; LOVE • UiTM STUDENT • NCT • LNGSHOT • CORTIS • BMTH 🎉
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING BACK TO TOP -->
+  <button type="button" id="backToTopBtn" onclick="scrollToTop()">⬆ TOP</button>
+
+  <script>
+    // =========================================================
+    // 1. 26 FRIEND PHOTOS (friends/img1.jpeg .. friends/img26.jpeg)
+    // =========================================================
+    const friendTracks = [
+      { num: 1,  title: "Track 01 • Day-One Chaos 💖" },
+      { num: 14, title: "Track 02 • Golden Hour Squad ☀️" },
+      { num: 6,  title: "Track 03 • Pure Comedy 😂" },
+      { num: 21, title: "Track 04 • Campus Adventures 🎓" },
+      { num: 3,  title: "Track 05 • Certified Besties ✨" },
+      { num: 18, title: "Track 06 • Photobooth Dump 📸" },
+      { num: 10, title: "Track 07 • Supper Run Crew 🍜" },
+      { num: 25, title: "Track 08 • Core Memory ★" },
+      { num: 8,  title: "Track 09 • Unfiltered Vibes 🦋" },
+      { num: 16, title: "Track 10 • Matching Energy 🔥" },
+      { num: 2,  title: "Track 11 • Ride or Dies 👯‍♀️" },
+      { num: 23, title: "Track 12 • Laughing Non-Stop 🤣" },
+      { num: 12, title: "Track 13 • Spontaneous Trip 🚗" },
+      { num: 5,  title: "Track 14 • Bestie Check 💅" },
+      { num: 19, title: "Track 15 • Late Night Gossip 🌙" },
+      { num: 9,  title: "Track 16 • Aesthetic Era 🎀" },
+      { num: 26, title: "Track 17 • Forever Favorite 💛" },
+      { num: 15, title: "Track 18 • Camera Roll Gem 💎" },
+      { num: 4,  title: "Track 19 • SMK to UiTM 📓" },
+      { num: 22, title: "Track 20 • Good Times Only 🌟" },
+      { num: 11, title: "Track 21 • Iconic Duo/Trio 👑" },
+      { num: 17, title: "Track 22 • Therapy Session RM0 ☕" },
+      { num: 7,  title: "Track 23 • Throwback Snapshot 🎞️" },
+      { num: 24, title: "Track 24 • Unbreakable Bond ❤️" },
+      { num: 13, title: "Track 25 • Main Character Energy ⚡" },
+      { num: 20, title: "Track 26 • Besties 4Life 💖" }
+    ];
+
+    // =========================================================
+    // 2. SECRET DOSSIERS FOR VIP & SQUAD CARDS
+    // =========================================================
+    const bestieDossiers = [
+      {
+        src: "images/bestie1.jpeg",
+        badge: "💖 VIP SOULMATE #1",
+        name: "1. Najwa",
+        sub: "Day-One Ride or Die 💖",
+        desc: "My day-one soulmate! Whether we are laughing over nothing or ranting for hours, Najwa always knows exactly what I'm thinking with just one look."
+      },
+      {
+        src: "images/bestie2.jpeg",
+        badge: "✨ VIP SOULMATE #2",
+        name: "2. Awa",
+        sub: "Day-One Ride or Die ✨",
+        desc: "Awa brings the brightest energy! Always down for spontaneous food hunts, aesthetic photo dumps, and hyping each other up 24/7."
+      },
+      {
+        src: "images/bestie33.jpeg",
+        badge: "🦋 VIP SOULMATE #3",
+        name: "3. Hasya",
+        sub: "Day-One Ride or Die 🦋",
+        desc: "Hasya is my safe space, hype woman, and permanent partner-in-crime since day one."
+      },
+      {
+        src: "images/highschool.jpeg",
+        badge: "🏫 SMK ERA ARCHIVE",
+        name: "High School Besties 📓",
+        sub: "Survived School Together!",
+        desc: "The ones who witnessed my awkward high school era and still stayed friends with me anyway—true loyalty right here!"
+      },
+      {
+        src: "images/unigang.jpeg",
+        badge: "🎓 UiTM KEDAH SQUAD",
+        name: "UiTM Gang 🎓",
+        sub: "Assignment & Supper Crew",
+        desc: "From last-minute group assignments to 2AM roti tisu runs, uni life in Merbok wouldn't be half as fun without this squad!"
+      },
+      {
+        src: "images/closefriend.jpeg",
+        badge: "💕 SPECIAL BOND",
+        name: "Close Friend 💕",
+        sub: "Certified Bestie Vibes",
+        desc: "Always got my back through every semester, every rant, and every random side quest!"
+      },
+      {
+        src: "images/roommate.jpeg",
+        badge: "🛏️ BEST ROOMIE EVER",
+        name: "My Roommate 🏠✨",
+        sub: "2AM Deep Talks & Shared Snacks",
+        desc: "Sharing a room, sharing snacks, and having 2AM existential deep talks before 8AM classes—certified best roomie ever!"
+      }
+    ];
+
+    // =========================================================
+    // 3. 3D COVERFLOW ENGINE (UPDATED SPACING FOR BIGGER POLAROIDS)
+    // =========================================================
+    let currentTrackIdx = 0;
+    let autoSpinEnabled = true;
+    let autoSpinTimer = null;
+    let lightboxMode = "track";
+    let lightboxIdx = 0;
+
+    const stage = document.getElementById("coverflowStage");
+    const scrubber = document.getElementById("trackScrubber");
+    const counterLabel = document.getElementById("trackCounterLabel");
+    const tonearm = document.getElementById("tonearmNeedle");
+
+    function buildCoverflowCards() {
+      stage.querySelectorAll(".coverflow-card").forEach(el => el.remove());
+
+      friendTracks.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "coverflow-card";
+        card.dataset.index = idx;
+        card.innerHTML = `
+          <img src="friends/img${item.num}.jpeg" alt="${item.title}" loading="lazy">
+          <div class="cf-meta">
+            <span class="cf-track-pill">#${String(idx + 1).padStart(2, "0")}</span>
+            <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 205px;">${item.title.replace(/^Track \d+ • /, "")}</span>
+          </div>
+        `;
+        card.onclick = () => {
+          if (idx === currentTrackIdx) {
+            openTrackLightbox(idx);
+          } else {
+            jumpToCoverflow(idx);
+          }
+        };
+        stage.appendChild(card);
+      });
+
+      updateCoverflowPositions();
+    }
+
+    function updateCoverflowPositions() {
+      const total = friendTracks.length;
+      const cards = stage.querySelectorAll(".coverflow-card");
+
+      cards.forEach((card, idx) => {
+        let offset = idx - currentTrackIdx;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        const absOff = Math.abs(offset);
+        if (absOff > 3) {
+          card.style.opacity = "0";
+          card.style.pointerEvents = "none";
+          card.style.transform = `translateX(${offset * 140}px) translateZ(-340px) scale(0.5)`;
+          card.classList.remove("is-active");
+          return;
+        }
+
+        card.style.pointerEvents = "auto";
+        if (offset === 0) {
+          card.style.opacity = "1";
+          card.style.zIndex = "20";
+          card.style.transform = "translateX(0px) translateZ(95px) rotateY(0deg) scale(1)";
+          card.classList.add("is-active");
+        } else {
+          const dir = offset > 0 ? 1 : -1;
+          const x = offset * 180;
+          const z = -absOff * 105;
+          const rotY = -dir * 36;
+          const scale = 1 - absOff * 0.14;
+          card.style.opacity = String(1 - absOff * 0.22);
+          card.style.zIndex = String(15 - absOff);
+          card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale})`;
+          card.classList.remove("is-active");
+        }
+      });
+
+      scrubber.value = currentTrackIdx;
+      counterLabel.textContent = `TRACK ${String(currentTrackIdx + 1).padStart(2, "0")} / ${total}`;
+      const armAngle = -26 + (currentTrackIdx / total) * 14;
+      tonearm.style.transform = `rotate(${armAngle.toFixed(1)}deg)`;
+    }
+
+    function jumpToCoverflow(idx) {
+      const total = friendTracks.length;
+      currentTrackIdx = ((idx % total) + total) % total;
+      updateCoverflowPositions();
+    }
+
+    function moveCoverflow(dir) {
+      jumpToCoverflow(currentTrackIdx + dir);
+    }
+
+    function shuffleCoverflow() {
+      for (let i = friendTracks.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [friendTracks[i], friendTracks[j]] = [friendTracks[j], friendTracks[i]];
+      }
+      currentTrackIdx = 0;
+      buildCoverflowCards();
+      boostSquad();
+    }
+
+    function startAutoSpin() {
+      stopAutoSpin();
+      if (!autoSpinEnabled) return;
+      autoSpinTimer = setInterval(() => {
+        moveCoverflow(1);
+      }, 2400);
+    }
+
+    function stopAutoSpin() {
+      if (autoSpinTimer) {
+        clearInterval(autoSpinTimer);
+        autoSpinTimer = null;
+      }
+    }
+
+    function toggleAutoSpin() {
+      autoSpinEnabled = !autoSpinEnabled;
+      const btn = document.getElementById("autoSpinBtn");
+      if (autoSpinEnabled) {
+        btn.textContent = "🔄 Auto-Spin: ON";
+        btn.style.background = "#EAB308";
+        btn.style.color = "#111111";
+        startAutoSpin();
+      } else {
+        btn.textContent = "⏸ Auto-Spin: OFF";
+        btn.style.background = "#1E3A8A";
+        btn.style.color = "#FFFFFF";
+        stopAutoSpin();
+      }
+    }
+
+    stage.addEventListener("mouseenter", stopAutoSpin);
+    stage.addEventListener("mouseleave", startAutoSpin);
+
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (e.deltaY > 0 || e.deltaX > 0) moveCoverflow(1);
+      else moveCoverflow(-1);
+    }, { passive: false });
+
+    let dragStartX = null;
+    stage.addEventListener("pointerdown", (e) => { dragStartX = e.clientX; });
+    stage.addEventListener("pointerup", (e) => {
+      if (dragStartX === null) return;
+      const diff = e.clientX - dragStartX;
+      if (Math.abs(diff) > 35) {
+        moveCoverflow(diff < 0 ? 1 : -1);
+      }
+      dragStartX = null;
+    });
+
+    buildCoverflowCards();
+    startAutoSpin();
+
+    // =========================================================
+    // 4. CAMCORDER VIDEO PREVIEW & LIGHTBOX MODALS
+    // =========================================================
+    function previewCamAudio(monitorEl, unmute) {
+      const vid = monitorEl.querySelector("video");
+      if (!vid) return;
+      vid.muted = !unmute;
+      if (unmute) vid.volume = 0.6;
+    }
+
+    function openTrackLightbox(idx) {
+      lightboxMode = "track";
+      lightboxIdx = idx;
+      const item = friendTracks[idx];
+      const modal = document.getElementById("lightboxModal");
+      const titleEl = document.getElementById("lightboxTitle");
+      const wrap = document.getElementById("lightboxMediaWrap");
+
+      titleEl.textContent = `${item.title} (${idx + 1} / ${friendTracks.length})`;
+      wrap.innerHTML = `<img src="friends/img${item.num}.jpeg" alt="${item.title}">`;
+      modal.classList.add("active");
+    }
+
+    function openVideoLightbox(src, title) {
+      lightboxMode = "video";
+      const modal = document.getElementById("lightboxModal");
+      const titleEl = document.getElementById("lightboxTitle");
+      const wrap = document.getElementById("lightboxMediaWrap");
+
+      titleEl.textContent = title;
+      wrap.innerHTML = `<video src="${src}" controls autoplay loop playsinline></video>`;
+      modal.classList.add("active");
+    }
+
+    function openBestieBio(idx) {
+      lightboxMode = "bestie";
+      lightboxIdx = idx;
+      const b = bestieDossiers[idx];
+      const modal = document.getElementById("lightboxModal");
+      const titleEl = document.getElementById("lightboxTitle");
+      const wrap = document.getElementById("lightboxMediaWrap");
+
+      titleEl.textContent = `💌 BESTIE DOSSIER (${idx + 1} / ${bestieDossiers.length})`;
+      wrap.innerHTML = `
+        <div class="bio-modal-grid">
+          <img src="${b.src}" alt="${b.name}">
+          <div class="bio-dossier-card">
+            <span class="role-badge" style="font-size: 8px; padding: 5px 9px; margin-bottom: 10px;">${b.badge}</span>
+            <h3 style="font-family: 'Press Start 2P', monospace; font-size: 14px; line-height: 1.45; margin: 0 0 6px 0;">${b.name}</h3>
+            <div style="font-weight: bold; color: #1E3A8A; font-size: 0.92em; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px dashed #111111;">${b.sub}</div>
+            <div style="font-size: 0.94em; line-height: 1.6; color: #1E293B; background: #FEF3C7; border: 2px solid #111111; border-radius: 10px; padding: 12px 14px;">${b.desc}</div>
+          </div>
+        </div>
+      `;
+      modal.classList.add("active");
+      boostSquad();
+    }
+
+    function stepLightbox(dir) {
+      if (lightboxMode === "bestie") {
+        const next = (lightboxIdx + dir + bestieDossiers.length) % bestieDossiers.length;
+        openBestieBio(next);
+      } else {
+        const next = (lightboxIdx + dir + friendTracks.length) % friendTracks.length;
+        jumpToCoverflow(next);
+        openTrackLightbox(next);
+      }
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById("lightboxModal");
+      document.getElementById("lightboxMediaWrap").innerHTML = "";
+      modal.classList.remove("active");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("lightboxModal");
+      if (!modal.classList.contains("active")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+    });
+
+    // =========================================================
+    // 5. 3D MOUSE-TILT ON VIP & SQUAD CARDS
+    // =========================================================
+    document.querySelectorAll(".tilt-3d").forEach(el => {
+      el.addEventListener("mousemove", (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `perspective(700px) rotateX(${(-y * 12).toFixed(1)}deg) rotateY(${(x * 12).toFixed(1)}deg) scale(1.05)`;
+      });
+      el.addEventListener("mouseleave", () => {
+        el.style.transform = "";
+      });
+    });
+
+    // =========================================================
+    // 6. SIDEBAR INTERACTIVE WIDGETS & PARTY CONFETTI BURST
+    // =========================================================
+    const shoutouts = [
+      "\"Najwa, Awa & Hasya = Unbeatable Trio 💖\"",
+      "\"Best Roomie Ever: 2AM Therapy & Snacks 🏠✨\"",
+      "\"UiTM Gang: Late-Night Supper Champions 🎓🍜\"",
+      "\"HS Besties: Survived Awkward Era Together 📓\"",
+      "\"Close Friend: Certified Day-One Vibes 💕\""
+    ];
+    let shoutoutIdx = 0;
+    function spinBestie() {
+      shoutoutIdx = (shoutoutIdx + 1) % shoutouts.length;
+      document.getElementById("bestieShoutout").textContent = shoutouts[shoutoutIdx];
+      boostSquad();
+    }
+
+    const friendFortunes = [
+      "\"Spontaneous makan-makan & photo dump session incoming! 📸✨\"",
+      "\"Your bestie is about to send you the funniest reel today 😂\"",
+      "\"Matching outfits & coffee run unlocked this weekend ☕💖\"",
+      "\"Your roommate will share their best snacks tonight 🍫🏠\"",
+      "\"Group project & supper with the UiTM gang will go 10/10 🎓\""
+    ];
+    function newFriendFortune() {
+      const pick = friendFortunes[Math.floor(Math.random() * friendFortunes.length)];
+      document.getElementById("friendFortune").textContent = pick;
+      boostSquad();
+    }
+
+    let squadAura = 999;
+    function boostSquad() {
+      squadAura += 111;
+      document.getElementById("squadAura").textContent = squadAura;
+      for (let i = 0; i < 10; i++) {
+        const burst = document.createElement("div");
+        const icons = ["🎉", "💖", "✨", "👯‍♀️", "🎊", "⭐", "🥳"];
+        burst.textContent = icons[Math.floor(Math.random() * icons.length)];
+        burst.style.cssText = `
+          position: fixed;
+          left: ${12 + Math.random() * 76}vw;
+          top: ${20 + Math.random() * 55}vh;
+          font-size: ${18 + Math.random() * 10}px;
+          font-weight: bold;
+          pointer-events: none;
+          z-index: 9999;
+          transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        `;
+        document.body.appendChild(burst);
+        setTimeout(() => {
+          burst.style.opacity = "0";
+          burst.style.transform = `translate(${(Math.random() - 0.5) * 180}px, -110px) rotate(${(Math.random() - 0.5) * 180}deg) scale(1.5)`;
+        }, 30);
+        setTimeout(() => burst.remove(), 950);
+      }
+    }
+
+    // =========================================================
+    // 7. GENTLE FALLING PARTY SPARKLES & BACK TO TOP
+    // =========================================================
+    function spawnGlitter() {
+      if (document.querySelectorAll(".y2k-flake").length >= 14) return;
+      const flake = document.createElement("span");
+      flake.className = "y2k-flake";
+      const items = ["🎉", "✨", "💖", "⭐", "🎊", "🪙"];
+      flake.textContent = items[Math.floor(Math.random() * items.length)];
+
+      let y = -25;
+      let x = Math.random() * window.innerWidth;
+      const speed = 1.0 + Math.random() * 1.4;
+      const drift = (Math.random() - 0.5) * 0.6;
+
+      flake.style.cssText = `
+        position: fixed;
+        left: ${x}px;
+        top: ${y}px;
+        font-size: ${12 + Math.random() * 7}px;
+        opacity: 0.85;
+        pointer-events: none;
+        z-index: 99999;
+        user-select: none;
+      `;
+      document.body.appendChild(flake);
+
+      function fall() {
+        y += speed;
+        x += drift;
+        flake.style.top = y + "px";
+        flake.style.left = x + "px";
+        if (y < window.innerHeight + 25) {
+          requestAnimationFrame(fall);
+        } else {
+          flake.remove();
+        }
+      }
+      requestAnimationFrame(fall);
+    }
+
+    for (let i = 0; i < 4; i++) setTimeout(spawnGlitter, i * 350);
+    setInterval(spawnGlitter, 1050);
+
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    });
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // 8. TETRIS BACKGROUND MUSIC (videos/tetris.mp4 AT 25% VOL)
+    // =========================================================
+    const localBgm = document.getElementById("localBgm");
+    const bgmBtn = document.getElementById("bgmBtn");
+
+    localBgm.volume = 0.25;
+    let userPaused = false;
+
+    function updateBgmUI() {
+      if (!bgmBtn) return;
+      if (!localBgm.paused) {
+        bgmBtn.textContent = "⏸ Pause Tetris 🎶";
+        bgmBtn.style.background = "#1E3A8A";
+        bgmBtn.style.color = "#FFFFFF";
+      } else {
+        bgmBtn.textContent = "▶ Play Tetris 🎵";
+        bgmBtn.style.background = "#EAB308";
+        bgmBtn.style.color = "#111111";
+      }
+    }
+
+    function toggleBGM() {
+      if (localBgm.paused) {
+        userPaused = false;
+        localBgm.volume = 0.25;
+        localBgm.play()
+          .then(updateBgmUI)
+          .catch(() => {
+            alert("Could not find videos/tetris.mp4 — check the file name and folder! 🎵");
+          });
+      } else {
+        userPaused = true;
+        localBgm.pause();
+        updateBgmUI();
+      }
+    }
+
+    function tryStartBGM() {
+      if (localBgm.paused && !userPaused) {
+        localBgm.volume = 0.25;
+        localBgm.play().then(() => {
+          updateBgmUI();
+          ["click", "keydown", "touchstart"].forEach(evt =>
+            document.removeEventListener(evt, tryStartBGM)
+          );
+        }).catch(() => {});
+      }
+    }
+
+    window.addEventListener("load", () => tryStartBGM());
+    ["click", "keydown", "touchstart"].forEach(evt =>
+      document.addEventListener(evt, tryStartBGM)
+    );
+  </script>
+</body>
+</html>

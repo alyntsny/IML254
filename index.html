@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WORLD 1-1 // Alyaa's Retro Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================
+       SUPER MARIO RETRO MONOCHROME / NAVY / BEIGE THEME OVERRIDE
+       ========================================================= */
+    body {
+      background-color: #0F172A !important;
+      background-image:
+        linear-gradient(to right, rgba(245, 240, 230, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 240, 230, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 20% 20%, #1E293B 0%, #0F172A 75%) !important;
+      background-size: 32px 32px, 32px 32px, 100% 100% !important;
+      font-family: 'Space Mono', monospace !important;
+      color: #111111 !important;
+    }
+
+    /* RETRO SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 14px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E293B;
+      border-left: 3px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F5F0E6;
+      border: 3px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EAB308;
+    }
+
+    /* WIDE CENTER CONTAINER */
+    .container {
+      width: calc(100vw - 536px) !important;
+      max-width: 1200px !important;
+      min-width: 680px !important;
+      margin: 0 auto !important;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 40px;
+    }
+
+    /* MARIO TOP HUD BAR */
+    .mario-hud {
+      background: #111111;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 12px 18px;
+      border: 3.5px solid #F5F0E6;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 6px 6px 0px #1E3A8A;
+    }
+
+    .hud-item span {
+      display: block;
+      color: #94A3B8;
+      font-size: 9px;
+      margin-bottom: 4px;
+    }
+
+    /* PIXEL BLOCK CARDS */
+    .card {
+      background: #F5F0E6 !important;
+      background-image: none !important;
+      border: 3.5px solid #111111 !important;
+      border-radius: 14px !important;
+      box-shadow: 6px 6px 0px #1E3A8A, 10px 10px 0px #111111 !important;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      color: #111111 !important;
+    }
+
+    .card.navy-card {
+      background: #1E293B !important;
+      color: #F5F0E6 !important;
+      border-color: #F5F0E6 !important;
+      box-shadow: 6px 6px 0px #334155, 10px 10px 0px #111111 !important;
+    }
+
+    .card.slate-card {
+      background: #E2E8F0 !important;
+      box-shadow: 6px 6px 0px #0F172A, 10px 10px 0px #111111 !important;
+    }
+
+    .card.beige-card {
+      background: #EDE6D6 !important;
+      box-shadow: 6px 6px 0px #475569, 10px 10px 0px #111111 !important;
+    }
+
+    /* HERO BANNER */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(180deg, #1E3A8A 0%, #0F172A 100%) !important;
+      color: #F5F0E6 !important;
+      border: 3.5px solid #F5F0E6 !important;
+      box-shadow: 7px 7px 0px #475569, 11px 11px 0px #111111 !important;
+      text-align: center;
+      padding-top: 32px !important;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Press Start 2P', monospace !important;
+      font-size: 23px !important;
+      line-height: 1.5;
+      color: #FFFFFF !important;
+      text-shadow: 3px 3px 0px #111111, 5px 5px 0px #334155 !important;
+      margin: 10px 0 14px;
+    }
+
+    .floating-sticker {
+      position: absolute;
+      background: #F5F0E6;
+      color: #111111;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      padding: 6px 12px;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px #111111;
+      z-index: 5;
+    }
+
+    .pixel-badge {
+      display: inline-block;
+      background: #1E3A8A;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9.5px;
+      padding: 6px 12px;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px #111111;
+      margin-bottom: 10px;
+    }
+
+    .question-tag {
+      display: inline-block;
+      background: #EAB308;
+      color: #111111;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 7px 13px;
+      border: 3px solid #111111;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    /* WARP PIPE NAVIGATION BAR */
+    .navbar {
+      background: #1E293B !important;
+      background-image: none !important;
+      border: 3.5px solid #F5F0E6 !important;
+      box-shadow: 6px 6px 0px #1E3A8A, 10px 10px 0px #111111 !important;
+      border-radius: 14px !important;
+      padding: 12px !important;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace !important;
+      font-weight: 700 !important;
+      font-size: 13.5px !important;
+      padding: 8px 14px !important;
+      margin: 4px !important;
+      border: 3px solid #111111 !important;
+      border-radius: 8px !important;
+      box-shadow: 3px 3px 0px #111111 !important;
+      transform: none !important;
+      transition: transform 0.15s ease, background 0.15s ease !important;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px) !important;
+      background: #EAB308 !important;
+      color: #111111 !important;
+    }
+
+    /* Monochrome / Navy / Grey / Beige Nav Button Colors */
+    .nav-btn.pink   { background: #F5F0E6 !important; color: #111111 !important; }
+    .nav-btn.lime   { background: #1E3A8A !important; color: #FFFFFF !important; }
+    .nav-btn.blue   { background: #334155 !important; color: #F5F0E6 !important; }
+    .nav-btn.yellow { background: #CBD5E1 !important; color: #111111 !important; }
+    .nav-btn.purple { background: #0F172A !important; color: #F5F0E6 !important; }
+    .nav-btn.orange { background: #E2E8F0 !important; color: #111111 !important; }
+    .nav-btn.cyan   { background: #1E40AF !important; color: #FFFFFF !important; }
+    .nav-btn.mint   { background: #475569 !important; color: #FFFFFF !important; }
+
+    /* =========================================================
+       RIGHT-TO-LEFT SLIDING FILMSTRIP CAROUSEL + DETAILS BELOW
+       ========================================================= */
+    .filmstrip-wrapper {
+      margin: 20px 0;
+      background: #111111;
+      border: 3.5px solid #1E3A8A;
+      border-radius: 16px;
+      padding: 14px 0 16px;
+      box-shadow: 6px 6px 0px #475569, 10px 10px 0px #0F172A;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .filmstrip-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0 18px 12px;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+    }
+
+    /* Pixel Film Sprocket Holes */
+    .film-holes {
+      height: 12px;
+      background-image: linear-gradient(to right, #F5F0E6 14px, transparent 14px);
+      background-size: 28px 10px;
+      background-repeat: repeat-x;
+      opacity: 0.75;
+      margin-bottom: 12px;
+    }
+
+    .film-holes.bottom {
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    .marquee-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      padding: 6px 10px;
+      animation: slideRightToLeft 36s linear infinite;
+    }
+
+    .filmstrip-wrapper:hover .marquee-track,
+    .filmstrip-wrapper.video-playing .marquee-track {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes slideRightToLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .strip-card {
+      width: 255px;
+      flex-shrink: 0;
+      background: #F5F0E6;
+      border: 3px solid #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 10px 14px;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      text-align: center;
+      color: #111111;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .strip-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 6px 6px 0px #EAB308;
+    }
+
+    .strip-card img,
+    .strip-card video {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      border: 2.5px solid #111111;
+      border-radius: 8px;
+      display: block;
+      background: #0F172A;
+    }
+
+    .strip-card video {
+      filter: brightness(0.86) contrast(1.12) saturate(1.08);
+    }
+
+    .slide-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: #111111;
+      color: #F5F0E6;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7.5px;
+      padding: 5px 8px;
+      border: 2px solid #F5F0E6;
+      border-radius: 4px;
+      z-index: 4;
+    }
+
+    .strip-caption {
+      margin-top: 9px;
+      font-weight: bold;
+      font-size: 0.88em;
+      line-height: 1.35;
+      color: #111111;
+    }
+
+    .strip-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 0 16px;
+    }
+
+    .car-btn {
+      background: #F5F0E6;
+      color: #111111;
+      border: 2.5px solid #111111;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #475569;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.86em;
+    }
+
+    .car-btn:hover {
+      background: #EAB308;
+      color: #111111;
+    }
+
+    /* DETAILS & WIDGETS ROW SITTING BELOW THE CAROUSEL */
+    .below-carousel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .mini-widget {
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 15px 17px;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      text-align: left;
+      color: #111111;
+    }
+
+    .now-playing-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cd-disc {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: conic-gradient(#111111, #64748B, #F5F0E6, #1E3A8A, #111111);
+      border: 2.5px solid #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: spinSlow 4s linear infinite;
+    }
+
+    .cd-disc::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: #F5F0E6;
+      border: 2px solid #111111;
+      border-radius: 50%;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* WELCOME LETTER & MOODBOARD SECTIONS */
+    .welcome-letter {
+      background: repeating-linear-gradient(
+        #FFFFFF,
+        #FFFFFF 27px,
+        #CBD5E1 28px
+      );
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 18px 22px;
+      box-shadow: 5px 5px 0px #334155;
+      line-height: 28px;
+      color: #111111;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .mood-sticky {
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 5px 5px 0px #111111;
+      transition: transform 0.2s ease;
+    }
+
+    .mood-sticky:hover {
+      transform: translateY(-3px);
+    }
+
+    .stamp-wall {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .chaos-stamp-btn {
+      background: #1E3A8A;
+      color: #F5F0E6;
+      border: 2.5px solid #111111;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'Space Mono', monospace;
+      font-weight: bold;
+      font-size: 0.88em;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #111111;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .chaos-stamp-btn:hover {
+      background: #EAB308;
+      color: #111111;
+      transform: translateY(-2px);
+    }
+
+    /* HYPERLINK PILLS */
+    .vibe-link {
+      display: inline-block;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 2px 10px;
+      border: 2px solid #111111;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0px #111111;
+      transition: background 0.15s ease;
+    }
+
+    .vibe-link:hover {
+      background: #EAB308;
+      color: #111111;
+    }
+
+    /* LEVEL SELECT POSTCARD GRID */
+    .peek-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .peek-card {
+      flex: 1 1 180px;
+      text-decoration: none;
+      color: #111111;
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 4px 4px 0px #1E3A8A;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+    }
+
+    .peek-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 6px 0px #EAB308;
+      background: #F5F0E6;
+    }
+
+    .peek-card h4 {
+      margin: 0 0 5px;
+      font-size: 1em;
+    }
+
+    .peek-card p {
+      margin: 0;
+      font-size: 0.85em;
+      color: #334155;
+    }
+
+    /* FLOATING BACK TO TOP BUTTON */
+    #backToTopBtn {
+      position: fixed;
+      bottom: 24px;
+      right: 268px;
+      background: #EAB308;
+      color: #111111;
+      border: 3px solid #111111;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0px #111111;
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #backToTopBtn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #backToTopBtn:hover {
+      background: #F5F0E6;
+      transform: translateY(-3px);
+    }
+
+    /* =========================================================
+       LEFT & RIGHT MARIO ARCADE SIDEBARS (MONOCHROME / NAVY / BEIGE)
+       ========================================================= */
+    .side-chaos-left,
+    .side-chaos-right {
+      position: fixed;
+      top: 18px;
+      width: 245px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .side-chaos-left { left: 18px; }
+    .side-chaos-right { right: 18px; }
+
+    .side-sticker-box {
+      background: #F5F0E6;
+      border: 3px solid #111111;
+      border-radius: 12px;
+      padding: 13px 12px;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      color: #111111;
+      font-size: 0.92em;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .side-sticker-box:hover {
+      transform: scale(1.04) !important;
+      z-index: 30;
+    }
+
+    /* MARIO QUESTION (?) BLOCK WIDGET */
+    .mario-q-block {
+      background: #EAB308;
+      border: 3.5px solid #111111;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 5px 5px 0px #111111;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      user-select: none;
+    }
+
+    .mario-q-block:active {
+      transform: translateY(-8px);
+    }
+
+    .q-symbol {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 26px;
+      color: #111111;
+      text-shadow: 2px 2px 0px #F5F0E6;
+      margin: 4px 0;
+    }
+
+    .win98-popup {
+      background: #E2E8F0;
+      border: 3px solid #111111;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      color: #111111;
+      font-size: 0.9em;
+      text-align: left;
+    }
+
+    .win98-bar {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      font-weight: bold;
+      padding: 5px 9px;
+      border-bottom: 2.5px solid #111111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .win98-x {
+      background: #F5F0E6;
+      color: #111111;
+      border: 1.5px solid #111111;
+      font-weight: bold;
+      padding: 1px 7px;
+      cursor: pointer;
+    }
+
+    .tama-screen {
+      background: #0F172A;
+      color: #F5F0E6;
+      border: 2.5px solid #111111;
+      border-radius: 8px;
+      padding: 9px;
+      margin: 8px 0;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+    }
+
+    .postage-stamp {
+      background: #1E293B;
+      color: #F5F0E6;
+      border: 3px dashed #F5F0E6;
+      outline: 3px solid #111111;
+      padding: 11px 10px;
+      box-shadow: 5px 5px 0px #111111;
+      font-weight: bold;
+      text-align: center;
+      font-size: 0.92em;
+    }
+
+    .chaos-receipt {
+      background: #FFFFFF;
+      border: 3px solid #111111;
+      border-top: 7px dashed #111111;
+      border-bottom: 7px dashed #111111;
+      padding: 12px;
+      box-shadow: 5px 5px 0px #475569;
+      font-family: "Courier New", monospace;
+      font-size: 0.86em;
+      line-height: 1.45;
+      text-align: left;
+      color: #111111;
+    }
+
+    .ticket-stub {
+      background: #CBD5E1;
+      border: 3px solid #111111;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 5px 5px 0px #1E3A8A;
+      font-weight: bold;
+      font-size: 0.9em;
+      text-align: center;
+      color: #111111;
+    }
+
+    .mini-action-btn {
+      margin-top: 7px;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: 'Space Mono', monospace;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0px #111111;
+      font-size: 0.88em;
+    }
+
+    .mini-action-btn:hover {
+      background: #EAB308;
+      color: #111111;
+    }
+
+    .mini-action-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 2.5px solid #111111;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.86em;
+      box-shadow: 4px 4px 0px #111111;
+    }
+
+    @media (max-width: 1180px) {
+      .container {
+        width: 94vw !important;
+        min-width: auto !important;
+      }
+      .side-chaos-left,
+      .side-chaos-right {
+        display: none;
+      }
+      #backToTopBtn {
+        right: 22px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+<audio id="localBgm" loop preload="auto" src="videos/tetris.mp4"></audio>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button type="button" id="backToTopBtn" onclick="scrollToTop()">⬆ TOP</button>
+
+  <!-- LEFT MARIO ARCADE SIDEBAR -->
+  <div class="side-chaos-left">
+    <div class="side-sticker-box" style="background: #F5F0E6;">
+      <div style="font-weight: bold;">🕒 MYT STAGE CLOCK</div>
+      <div id="liveClock" style="font-size: 1.45em; font-weight: bold; margin: 4px 0; color: #1E3A8A;">00:00:00</div>
+      <div style="font-size: 0.84em; color: #334155;">Kedah, Malaysia 🇲🇾</div>
+    </div>
+
+    <!-- INTERACTIVE MARIO ? BLOCK -->
+    <div class="mario-q-block" onclick="hitQuestionBlock()">
+      <div style="font-family: 'Press Start 2P', monospace; font-size: 8px;">TAP MYSTERY BLOCK</div>
+      <div class="q-symbol">?</div>
+      <div style="font-weight: bold; font-size: 0.85em;">🪙 COINS: <span id="coinCount">26</span></div>
+    </div>
+
+    <div class="side-sticker-box" style="background: #E2E8F0;">
+      <div style="font-weight: bold;">👾 PLAYER-1: ALYA</div>
+      <div class="tama-screen">
+        <div id="petFace" style="font-size: 1.75em;">( •̀ ω •́ )✧</div>
+        <div id="petStatus" style="font-size: 0.84em; margin-top: 4px;">Status: Ready for World 1-1</div>
+      </div>
+      <button type="button" class="mini-action-btn" style="background: #F5F0E6; color: #111;" onclick="petAction('milo')">🍫 Power-Up</button>
+      <button type="button" class="mini-action-btn" onclick="petAction('music')">🎧 BGM Mode</button>
+    </div>
+
+    <div class="postage-stamp">
+      <div style="font-size: 0.78em; letter-spacing: 1px;">★ PLAYER PASSPORT ★</div>
+      <div style="font-size: 1.35em; margin: 4px 0;">🍄⭐🎮</div>
+      <div>UiTM KEDAH // 2026</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+      <span class="pill-badge" style="background: #F5F0E6; color: #111;">★ 100% ORIGINAL</span>
+      <span class="pill-badge" style="background: #1E3A8A; color: #FFF;">★ WORLD 1-1 CLEAR ★</span>
+    </div>
+  </div>
+
+  <!-- RIGHT MARIO ARCADE SIDEBAR -->
+  <div class="side-chaos-right">
+    <div class="win98-popup">
+      <div class="win98-bar">
+        <span>⚠️ ARCADE_SYSTEM.EXE</span>
+        <button type="button" class="win98-x" onclick="alert('1-UP! Boringness not found in World 1-1! 🍄✨')">?</button>
+      </div>
+      <div style="padding: 12px; text-align: center; font-weight: bold;">
+        STAGE NOTICE:<br>
+        High-score vibes detected in this scrapbook!! 🎮
+        <br>
+        <button type="button" class="mini-action-btn" style="margin-top: 8px;" onclick="hitQuestionBlock()">Collect +100 PTS ✔</button>
+      </div>
+    </div>
+
+    <div class="ticket-stub">
+      <div style="font-size: 0.78em; border-bottom: 2px dashed #111; padding-bottom: 4px; margin-bottom: 5px;">🎟️ WARP ZONE PASS</div>
+      <div>ALYAA'S DIGITAL WORLD</div>
+      <div style="font-size: 0.8em; margin-top: 3px;">STAGE: 1-1 // 2026</div>
+    </div>
+
+    <div class="chaos-receipt">
+      <div style="text-align: center; font-weight: bold; border-bottom: 1.5px dashed #111; padding-bottom: 4px; margin-bottom: 6px;">
+        🧾 ITEM INVENTORY
+      </div>
+      <div>1x Iced Milo ........ +50 HP</div>
+      <div>5x LNGSHOT MVs ..... +99 XP</div>
+      <div>3x K-Drama Eps ..... 3:00 AM</div>
+      <div>1x Web Project ..... A+ RANK</div>
+      <div style="border-top: 1.5px dashed #111; margin-top: 6px; padding-top: 4px; font-weight: bold; text-align: right;">
+        SCORE: <span id="hypeCount">9900</span> ★
+      </div>
+    </div>
+
+    <div class="side-sticker-box" style="background: #CBD5E1;">
+      <div style="font-weight: bold;">🔮 STAGE ORACLE</div>
+      <div id="fortuneText" style="font-size: 0.86em; margin: 6px 0; font-style: italic;">"A+ rank &amp; front-row tickets unlocked!"</div>
+      <button type="button" class="mini-action-btn" style="background: #111; color: #F5F0E6;" onclick="newFortune()">Hit ? Block ✨</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; align-items: center;">
+      <span class="pill-badge" style="background: #334155; color: #F5F0E6;">🎮 RETRO MODE</span>
+      <span class="pill-badge" style="background: #F5F0E6; color: #111;">🎧 NCT &amp; LNGSHOT</span>
+    </div>
+  </div>
+
+  <!-- MAIN CENTER SCRAPBOOK CONTAINER -->
+  <div class="container">
+    <!-- MARIO HUD BAR -->
+    <div class="mario-hud">
+      <div class="hud-item"><span>PLAYER</span>ALYAA</div>
+      <div class="hud-item"><span>SCORE</span><span id="hudScore" style="color: #F5F0E6; font-size: 11px;">009900</span></div>
+      <div class="hud-item"><span>COINS</span>🪙 x<span id="hudCoins" style="color: #EAB308; font-size: 11px;">26</span></div>
+      <div class="hud-item"><span>WORLD</span>1-1 HOME</div>
+      <div class="hud-item"><span>STATUS</span>★ 1-UP</div>
+    </div>
+
+    <!-- TOP BANNER -->
+    <div class="card hero-banner">
+      <span class="floating-sticker" style="top: 10px; left: 18px;">WORLD 1-1</span>
+      <span class="floating-sticker" style="top: 10px; right: 18px; background: #1E3A8A; color: #FFF;">EST. 2026</span>
+
+      <h1>★ MY PERSONAL WEBSITE ★</h1>
+      <marquee behavior="scroll" direction="left" style="background: #111111; color: #F5F0E6; padding: 9px; border: 2px solid #64748B; border-radius: 6px; font-weight: bold;">
+        PRESS START TO ENTER ALYAA'S DIGITAL SCRAPBOOK!! ✦ UiTM KEDAH STUDENT ✦ NCT &amp; BMTH ENTHUSIAST ✦ LNGSHOT &amp; CORTIS STAN ✦ C-DRAMA &amp; K-DRAMA ADDICT ✦
+      </marquee>
+    </div>
+
+    <!-- WARP PIPE NAVIGATION MENU -->
+    <div class="navbar">
+      <a href="index.html" class="nav-btn pink">🏠 Home</a>
+      <a href="about.html" class="nav-btn lime">✨ About Me</a>
+      <a href="education.html" class="nav-btn blue">📓 Education</a>
+      <a href="experiences.html" class="nav-btn yellow">🎟️ Experiences</a>
+      <a href="family.html" class="nav-btn purple">🧲 Family</a>
+      <a href="friends.html" class="nav-btn orange">📸 Friends</a>
+      <a href="personalinterest.html" class="nav-btn cyan">🕹️ Interests</a>
+      <a href="captures.html" class="nav-btn mint">🎞️ Captures</a>
+    </div>
+
+    <!-- SECTION 1: RIGHT-TO-LEFT SLIDING CAROUSEL + DETAILS BELOW -->
+    <div class="card">
+      <div style="text-align: center;">
+        <span class="pixel-badge">STAGE 1-1 // CAMERA ROLL REEL</span>
+        <h2 style="margin-top: 4px; font-size: 1.55em;">Welcome to my retro corner of the internet! 🎮</h2>
+        <p style="color: #334155;">Watch my camera roll glide across the reel below—hover or play any video to pause the slide, then scroll down for my welcome note &amp; stage details!</p>
+      </div>
+
+      <!-- FULL-WIDTH RIGHT-TO-LEFT SLIDING CAROUSEL -->
+      <div class="filmstrip-wrapper" id="filmstripBox">
+        <div class="filmstrip-topbar">
+          <span id="carouselStatus">🎞️ SLIDING RIGHT ➔ LEFT (PLAY VIDEO TO PAUSE)</span>
+          <span>9 ITEMS ON REEL ★</span>
+        </div>
+
+        <div class="film-holes"></div>
+
+        <div class="marquee-viewport">
+          <div class="marquee-track" id="marqueeTrack">
+            <!-- SET A (ALL 9 ITEMS) -->
+            <div class="strip-card">
+              <span class="slide-badge" style="background: #1E3A8A;">🎥 VIDEO #1</span>
+              <video class="carousel-video" controls playsinline>
+                <source src="videosss/videomee.mp4" type="video/mp4">
+              </video>
+              <div class="strip-caption">me ✌️✨<br><small>૮꒰ ˶• ༝ •˶꒱ა ❤︎</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #FFFFFF;">
+              <span class="slide-badge">📸 SNAP #1</span>
+              <img src="images/memirror.jpeg" alt="My Mirror Selfie">
+              <div class="strip-caption">My Mirror Selfie 🪞<br><small>𓆉 ⋆.˚𓇼 ⋆.˚𓆟</small></div>
+            </div>
+
+            <div class="strip-card">
+              <span class="slide-badge" style="background: #1E3A8A;">🎥 VIDEO #2</span>
+              <video class="carousel-video" controls playsinline>
+                <source src="videos/videos1.mp4" type="video/mp4">
+              </video>
+              <div class="strip-caption">Bonus Chaos Reel 🎬<br><small>˚.⋆꒰১ ໒꒱⋆.˚</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #E2E8F0;">
+              <span class="slide-badge">📸 SNAP #2</span>
+              <img src="imagess/image1.jpeg" alt="Memory 1">
+              <div class="strip-caption">Camera Roll #01 📷<br><small>⋆༺𓆩☠︎︎𓆪༻⋆</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #F5F0E6;">
+              <span class="slide-badge">📸 SNAP #3</span>
+              <img src="imagess/image2.jpeg" alt="Memory 2">
+              <div class="strip-caption">Camera Roll #02 ⭐<br><small>≽^ ˕ • ྀི≼</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #FFFFFF;">
+              <span class="slide-badge">📸 SNAP #4</span>
+              <img src="imagess/image3.jpeg" alt="Memory 3">
+              <div class="strip-caption">Camera Roll #03 🌌<br><small>⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #E2E8F0;">
+              <span class="slide-badge">📸 SNAP #5</span>
+              <img src="imagess/image4.jpeg" alt="Memory 4">
+              <div class="strip-caption">Camera Roll #04 ⚡<br><small>✩♬ ₊̊.🎧⋆☾⋆⁺₊✧</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #F5F0E6;">
+              <span class="slide-badge">📸 SNAP #6</span>
+              <img src="imagess/image5.jpeg" alt="Memory 5">
+              <div class="strip-caption">Camera Roll #05 🎧<br><small>˚˖𓍢ִ໋❀</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #FFFFFF;">
+              <span class="slide-badge">📸 SNAP #7</span>
+              <img src="imagess/image6.jpeg" alt="Memory 6">
+              <div class="strip-caption">Camera Roll #06 🏁<br><small>૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</small></div>
+            </div>
+
+            <!-- SET B (CLONED FOR INFINITE SEAMLESS RIGHT-TO-LEFT LOOP) -->
+            <div class="strip-card">
+              <span class="slide-badge" style="background: #1E3A8A;">🎥 VIDEO #1</span>
+              <video class="carousel-video" controls playsinline>
+                <source src="videosss/videomee.mp4" type="video/mp4">
+              </video>
+              <div class="strip-caption">me ✌️✨<br><small>𓆉 ⋆.˚𓇼 ⋆.˚𓆟</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #FFFFFF;">
+              <span class="slide-badge">📸 SNAP #1</span>
+              <img src="images/memirror.jpeg" alt="My Mirror Selfie">
+              <div class="strip-caption">My Mirror Selfie 🪞<br><small>˚˖𓍢ִ໋❀</small></div>
+            </div>
+
+            <div class="strip-card">
+              <span class="slide-badge" style="background: #1E3A8A;">🎥 VIDEO #2</span>
+              <video class="carousel-video" controls playsinline>
+                <source src="videos/videos1.mp4" type="video/mp4">
+              </video>
+              <div class="strip-caption">Bonus Chaos Reel 🎬<br><small>˚.⋆꒰১ ໒꒱⋆.˚</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #E2E8F0;">
+              <span class="slide-badge">📸 SNAP #2</span>
+              <img src="imagess/image1.jpeg" alt="Memory 1">
+              <div class="strip-caption">Camera Roll #01 📷<br><small>૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #F5F0E6;">
+              <span class="slide-badge">📸 SNAP #3</span>
+              <img src="imagess/image2.jpeg" alt="Memory 2">
+              <div class="strip-caption">Camera Roll #02 ⭐<br><small>⊹ ࣪ ﹏𓊝﹏𓂁﹏⊹ ࣪ ˖</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #FFFFFF;">
+              <span class="slide-badge">📸 SNAP #4</span>
+              <img src="imagess/image3.jpeg" alt="Memory 3">
+              <div class="strip-caption">Camera Roll #03 🌌<br><small>≽^ ˕ • ྀི≼</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #E2E8F0;">
+              <span class="slide-badge">📸 SNAP #5</span>
+              <img src="imagess/image4.jpeg" alt="Memory 4">
+              <div class="strip-caption">Camera Roll #04 ⚡<br><small>˚.⋆꒰১ ໒꒱⋆.˚</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #F5F0E6;">
+              <span class="slide-badge">📸 SNAP #6</span>
+              <img src="imagess/image5.jpeg" alt="Memory 5">
+              <div class="strip-caption">Camera Roll #05 🎧<br><small>⋆༺𓆩☠︎︎𓆪༻⋆</small></div>
+            </div>
+
+            <div class="strip-card" style="background: #FFFFFF;">
+              <span class="slide-badge">📸 SNAP #7</span>
+              <img src="imagess/image6.jpeg" alt="Memory 6">
+              <div class="strip-caption">Camera Roll #06 🏁<br><small>˚.⋆꒰১ ໒꒱⋆.˚</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="film-holes bottom"></div>
+
+        <div class="strip-controls">
+          <button type="button" id="toggleSlideBtn" class="car-btn" onclick="toggleStripMotion()">⏸ Pause Slide</button>
+          <button type="button" class="car-btn" onclick="changeStripSpeed(this)">⚡ Speed: Normal</button>
+        </div>
+      </div>
+
+      <!-- DETAILS & WIDGETS ROW SITTING BELOW THE CAROUSEL -->
+      <div class="below-carousel-grid">
+        <div class="mini-widget">
+          <div style="font-size: 0.82em; font-weight: bold; margin-bottom: 8px; color: #1E3A8A;">💿 STAGE SOUNDTRACK (20% VOL)</div>
+          <div class="now-playing-row">
+            <div class="cd-disc" id="cdDisc"></div>
+            <div>
+              <div style="font-weight: bold; font-size: 0.96em;">Tetris Theme (Korobeiniki)</div>
+              <div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" id="bgmBtn" class="mini-action-btn" style="margin-top: 0;" onclick="toggleBGM()">▶ Play BGM 🎵</button>
+                <a href="https://youtu.be/NmCCQxVBfyM" target="_blank" class="vibe-link">YouTube ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-widget" style="background: #E2E8F0;">
+          <div style="font-size: 0.82em; font-weight: bold; margin-bottom: 6px; color: #0F172A;">🔋 PLAYER STAMINA BAR</div>
+          <p style="margin: 0; font-size: 0.92em; line-height: 1.6;">
+            🍫 Iced Milo: <b>90%</b><br>
+            📚 Assignment Panic: <b>9%</b><br>
+            🧠 Remaining HP: <b>1%</b>
+          </p>
+        </div>
+
+        <div class="mini-widget" style="background: #F5F0E6;">
+          <div style="font-size: 0.82em; font-weight: bold; margin-bottom: 6px; color: #1E3A8A;">📍 PLAYER PROFILE CARD</div>
+          <p style="margin: 0; font-size: 0.9em; line-height: 1.55;">
+            <b>Name:</b> Alyaa Antasya Nur<br>
+            <b>Map:</b> KL ⇄ UiTM Kedah 🎓<br>
+            <b>Class:</b> Chaos Coordinator ✨
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: WELCOME NOTE BEFORE ABOUT ME -->
+    <div class="card navy-card">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
+        <span class="question-tag">? WELCOME_NOTE.TXT</span>
+        <span style="background: #F5F0E6; color: #111111; font-weight: bold; font-size: 0.8em; padding: 4px 12px; border-radius: 6px;">WORLD 1-1 BRIEFING</span>
+      </div>
+
+      <div class="welcome-letter">
+        <p style="margin-top: 0;"><b>Welcome to my digital arcade &amp; scrapbook!! 🎮✨</b></p>
+        <p>Before you warp over to my <b>About Me</b> stage, consider this homepage my start menu! I built this website to feel like a classic retro cartridge mixed with a personal scrapbook—packed with my favorite songs, late-night campus lore, concert memories, my huge family, and the people who make every level fun.</p>
+        <p style="margin-bottom: 0;">Scroll through the stages below, hit the Mystery `?` Blocks for coins, watch the sliding filmstrip above, and jump into any level from the warp bar! 🏁⭐</p>
+      </div>
+    </div>
+
+    <!-- SECTION 3: "CURRENTLY..." MOODBOARD -->
+    <div class="card slate-card">
+      <div style="text-align: center;">
+        <span class="pixel-badge" style="background: #111111;">LIVE QUEST LOG</span>
+        <h2 style="margin-bottom: 4px;">🕹️ What's Currently Happening In My World</h2>
+      </div>
+
+      <div class="mood-grid">
+        <div class="mood-sticky" style="background: #FFFFFF;">
+          <div style="font-weight: bold; font-size: 1.02em; margin-bottom: 6px; color: #1E3A8A;">🎧 On Repeat 24/7</div>
+          <p style="margin: 0; font-size: 0.9em;">Blasting <b>LNGSHOT</b>, <b>CORTIS</b>, <b>NCT</b>, and <i>"Unethical"</i> while grinding assignments at 2 AM.</p>
+        </div>
+
+        <div class="mood-sticky" style="background: #F5F0E6;">
+          <div style="font-weight: bold; font-size: 1.02em; margin-bottom: 6px; color: #0F172A;">📺 Late-Night Side Quest</div>
+          <p style="margin: 0; font-size: 0.9em;">Saying "just one more episode" of my C-Drama &amp; K-Drama watchlist until sunrise 🍿</p>
+        </div>
+
+        <div class="mood-sticky" style="background: #CBD5E1;">
+          <div style="font-weight: bold; font-size: 1.02em; margin-bottom: 6px; color: #111111;">🎓 Campus Survival</div>
+          <p style="margin: 0; font-size: 0.9em;">Powered 90% by Iced Milo, group project teamwork, and supper runs at UiTM Kedah.</p>
+        </div>
+
+        <div class="mood-sticky" style="background: #1E293B; color: #F5F0E6;">
+          <div style="font-weight: bold; font-size: 1.02em; margin-bottom: 6px; color: #EAB308;">📸 Camera Roll Habit</div>
+          <p style="margin: 0; font-size: 0.9em;">Saving candid clips and mirror selfies whenever the lighting hits just right ✨</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE POWER-UP STAMP WALL -->
+      <div style="margin-top: 20px; background: #F5F0E6; border: 3px solid #111111; border-radius: 12px; padding: 14px; text-align: center;">
+        <div style="font-weight: bold; margin-bottom: 6px;">🪙 Tap Any Power-Up Stamp Below to Collect Coins &amp; Score! 🪙</div>
+        <div class="stamp-wall">
+          <button type="button" class="chaos-stamp-btn" onclick="hitQuestionBlock()">🍫 Iced Milo +50 HP</button>
+          <button type="button" class="chaos-stamp-btn" style="background: #111111;" onclick="hitQuestionBlock()">♈ Aries Fire Power</button>
+          <button type="button" class="chaos-stamp-btn" style="background: #334155;" onclick="hitQuestionBlock()">🎟️ Concert Ticket Drop</button>
+          <button type="button" class="chaos-stamp-btn" style="background: #475569;" onclick="hitQuestionBlock()">💻 Dean's List Quest</button>
+          <button type="button" class="chaos-stamp-btn" onclick="hitQuestionBlock()">🍄 Super Star Mode</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: CURRENT STATUS WITH HYPERLINKS -->
+    <div class="card beige-card">
+      <h3>🎧 Current Status &amp; Warp Links:</h3>
+      <ul style="line-height: 2; font-size: 1.02em;">
+        <li>
+          <b>Studying at:</b> 
+          <a href="https://kedah.uitm.edu.my/" target="_blank" class="vibe-link">UiTM Cawangan Kedah 🎓 ↗</a> 
+          (clearing semester by semester!)
+        </li>
+        <li>
+          <b>Listening to:</b> 
+          <a href="https://youtu.be/xWNIrOTJ6VA?si=I8NL9xuAvZ19xQS0" target="_blank" class="vibe-link">LNGSHOT 🔥 ↗</a>, 
+          <a href="https://youtu.be/kRpaqR5sbf0?si=6Ajw2PhSKGWcPYYT" target="_blank" class="vibe-link" style="background: #334155;">CORTIS ⚡ ↗</a>,
+          <a href="https://youtu.be/A5H8zBb3iao?si=dfBcXcVH4n9UvhyI" target="_blank" class="vibe-link" style="background: #0F172A;">NCT 💚 ↗</a> 
+          and many more!
+        </li>
+        <li>
+          <b>Watching:</b> C-Drama &amp; K-Drama marathons until 3 AM 🍿✨
+        </li>
+        <li>
+          <b>My Everyday Jams:</b> 
+          <a href="https://youtu.be/I1zqCX3Dvxo?si=I_-5yjLAHnxdwtVi" target="_blank" class="vibe-link" style="background: #EAB308; color: #111;">"Unethical" 🎶 ↗</a> 
+          on non-stop repeat!
+        </li>
+      </ul>
+    </div>
+
+    <!-- SECTION 5: WORLD MAP SELECT POSTCARDS -->
+    <div class="card">
+      <div style="text-align: center;">
+        <h3 style="margin-bottom: 4px; font-size: 1.35em;">🗺️ World Map Select (Choose Your Next Stage!)</h3>
+        <p style="margin-top: 0; color: #334155;">Ready to warp to the next level? Start with <b>About Me</b> or pick any stage below:</p>
+      </div>
+
+      <div class="peek-grid">
+        <a href="about.html" class="peek-card" style="background: #E2E8F0;">
+          <h4>✨ World 1-2: About Me →</h4>
+          <p>Watch my intro camcorder &amp; read my full player bio.</p>
+        </a>
+
+        <a href="family.html" class="peek-card">
+          <h4>🧲 World 1-3: Family →</h4>
+          <p>Meet the whole squad &amp; favorite family moments.</p>
+        </a>
+
+        <a href="experiences.html" class="peek-card" style="background: #F5F0E6;">
+          <h4>🎟️ World 1-4: Experiences →</h4>
+          <p>Core memories, campus adventures &amp; unforgettable days.</p>
+        </a>
+
+        <a href="personalinterest.html" class="peek-card">
+          <h4>🕹️ World 1-5: Interests →</h4>
+          <p>Deep dive into NCT, BMTH, LNGSHOT, CORTIS &amp; dramas.</p>
+        </a>
+
+        <a href="captures.html" class="peek-card" style="background: #E2E8F0;">
+          <h4>🎞️ World 1-6: Captures →</h4>
+          <p>Aesthetic photos + video clips pinned on the wall.</p>
+        </a>
+      </div>
+
+      <!-- BOTTOM TICKER -->
+      <div style="margin-top: 24px; background: #111111; color: #F5F0E6; padding: 11px; border-radius: 8px; font-weight: bold; font-size: 0.88em; text-align: center; border: 2.5px solid #1E3A8A;">
+        ★ THANK YOU MARIO, BUT OUR NEXT ADVENTURE IS IN THE TABS ABOVE! ★
+      </div>
+    </div>
+  </div>
+
+    <script>
+    // =========================================================
+    // 1. RIGHT-TO-LEFT SLIDING CAROUSEL + SMART VIDEO/BGM SYNC
+    // =========================================================
+    const filmstripBox = document.getElementById("filmstripBox");
+    const marqueeTrack = document.getElementById("marqueeTrack");
+    const carouselStatus = document.getElementById("carouselStatus");
+    const toggleSlideBtn = document.getElementById("toggleSlideBtn");
+    const allCarouselVideos = document.querySelectorAll(".carousel-video");
+
+    let isVideoPlaying = false;
+    let userManuallyPausedStrip = false;
+    let stripSpeedIndex = 0;
+    const stripSpeeds = [
+      { label: "⚡ Speed: Normal", duration: "36s" },
+      { label: "🚀 Speed: Fast", duration: "18s" },
+      { label: "🐢 Speed: Chill", duration: "54s" }
+    ];
+
+    function pauseAllCarouselVideos() {
+      allCarouselVideos.forEach(v => {
+        if (!v.paused) v.pause();
+      });
+    }
+
+    function toggleStripMotion() {
+      userManuallyPausedStrip = !userManuallyPausedStrip;
+      if (userManuallyPausedStrip) {
+        marqueeTrack.style.animationPlayState = "paused";
+        toggleSlideBtn.textContent = "▶ Resume Slide";
+        toggleSlideBtn.style.background = "#EAB308";
+        carouselStatus.textContent = "⏸ SLIDING PAUSED";
+      } else {
+        marqueeTrack.style.animationPlayState = "running";
+        toggleSlideBtn.textContent = "⏸ Pause Slide";
+        toggleSlideBtn.style.background = "#F5F0E6";
+        carouselStatus.textContent = "🎞️ SLIDING RIGHT ➔ LEFT (PLAY VIDEO TO PAUSE)";
+      }
+    }
+
+    function changeStripSpeed(btn) {
+      stripSpeedIndex = (stripSpeedIndex + 1) % stripSpeeds.length;
+      marqueeTrack.style.animationDuration = stripSpeeds[stripSpeedIndex].duration;
+      if (btn) btn.textContent = stripSpeeds[stripSpeedIndex].label;
+    }
+
+    // =========================================================
+    // 2. DIRECT PAGE AUDIO (TETRIS THEME: videos/tetris.mp4)
+    // =========================================================
+    const localBgm = document.getElementById("localBgm");
+    const bgmBtn = document.getElementById("bgmBtn");
+
+    localBgm.volume = 0.25;
+    let userPaused = false;
+    let pausedByVideo = false;
+
+    function updateBgmUI() {
+      if (!bgmBtn) return;
+      if (pausedByVideo) {
+        bgmBtn.textContent = "⏸ Paused for Video 🎬";
+        bgmBtn.style.background = "#EAB308";
+        bgmBtn.style.color = "#111111";
+      } else if (!localBgm.paused) {
+        bgmBtn.textContent = "⏸ Pause BGM 🎶";
+        bgmBtn.style.background = "#1E3A8A";
+        bgmBtn.style.color = "#FFFFFF";
+      } else {
+        bgmBtn.textContent = "▶ Play BGM 🎵";
+        bgmBtn.style.background = "#111111";
+        bgmBtn.style.color = "#F5F0E6";
+      }
+    }
+
+    function toggleBGM() {
+      if (localBgm.paused) {
+        userPaused = false;
+        pausedByVideo = false;
+        pauseAllCarouselVideos();
+        localBgm.volume = 0.25;
+        localBgm.play()
+          .then(updateBgmUI)
+          .catch(() => {
+            alert("Could not find videos/tetris.mp4 — check the file name and folder! 🎵");
+          });
+      } else {
+        userPaused = true;
+        pausedByVideo = false;
+        localBgm.pause();
+        updateBgmUI();
+      }
+    }
+
+    function triggerAutoBGM(e) {
+      if (e && (e.target.tagName === "VIDEO" || e.target.closest("video"))) return;
+      if (localBgm.paused && !userPaused && !pausedByVideo) {
+        localBgm.volume = 0.25;
+        localBgm.play().then(() => {
+          updateBgmUI();
+          ["click", "keydown", "touchstart"].forEach(evt =>
+            document.removeEventListener(evt, triggerAutoBGM)
+          );
+        }).catch(() => {});
+      }
+    }
+
+    window.addEventListener("load", () => triggerAutoBGM());
+    ["click", "keydown", "touchstart"].forEach(evt =>
+      document.addEventListener(evt, triggerAutoBGM)
+    );
+
+    allCarouselVideos.forEach((vid) => {
+      vid.addEventListener("play", () => {
+        allCarouselVideos.forEach(other => {
+          if (other !== vid && !other.paused) other.pause();
+        });
+
+        isVideoPlaying = true;
+        pausedByVideo = true;
+        filmstripBox.classList.add("video-playing");
+        carouselStatus.textContent = "⏸ PAUSED FOR VIDEO PLAYBACK 🎬";
+
+        if (!localBgm.paused) {
+          localBgm.pause();
+        }
+        updateBgmUI();
+      });
+
+      const handleVideoStop = () => {
+        const anyStillPlaying = Array.from(allCarouselVideos).some(v => !v.paused && !v.ended);
+        if (!anyStillPlaying) {
+          isVideoPlaying = false;
+          filmstripBox.classList.remove("video-playing");
+          carouselStatus.textContent = userManuallyPausedStrip
+            ? "⏸ SLIDING PAUSED"
+            : "🎞️ SLIDING RIGHT ➔ LEFT (PLAY VIDEO TO PAUSE)";
+
+          if (pausedByVideo) {
+            pausedByVideo = false;
+            if (!userPaused && localBgm.paused) {
+              localBgm.volume = 0.25;
+              localBgm.play().then(updateBgmUI).catch(() => {});
+            } else {
+              updateBgmUI();
+            }
+          }
+        }
+      };
+
+      vid.addEventListener("pause", handleVideoStop);
+      vid.addEventListener("ended", handleVideoStop);
+    });
+
+    // =========================================================
+    // 3. FLOATING BACK TO TOP BUTTON
+    // =========================================================
+    const backToTopBtn = document.getElementById("backToTopBtn");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 280) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // 4. GENTLE RETRO STAR & PIXEL SPARKLE FALL
+    // =========================================================
+    function spawnGlitter() {
+      if (document.querySelectorAll(".y2k-flake").length >= 10) return;
+
+      const flake = document.createElement("span");
+      flake.className = "y2k-flake";
+      const items = ["⭐", "✦", "🪙", "✨", "▪"];
+      flake.textContent = items[Math.floor(Math.random() * items.length)];
+
+      let y = -25;
+      let x = Math.random() * window.innerWidth;
+      const speed = 1.0 + Math.random() * 1.3;
+      const drift = (Math.random() - 0.5) * 0.6;
+      let angle = 0;
+      const spin = (Math.random() - 0.5) * 2;
+
+      flake.style.cssText = `
+        position: fixed;
+        left: ${x}px;
+        top: ${y}px;
+        font-size: ${11 + Math.random() * 7}px;
+        color: #F5F0E6;
+        opacity: 0.75;
+        pointer-events: none;
+        z-index: 99999;
+        user-select: none;
+      `;
+      document.body.appendChild(flake);
+
+      function fall() {
+        y += speed;
+        x += drift;
+        angle += spin;
+        flake.style.top = y + "px";
+        flake.style.left = x + "px";
+        flake.style.transform = `rotate(${angle}deg)`;
+
+        if (y < window.innerHeight + 25) {
+          requestAnimationFrame(fall);
+        } else {
+          flake.remove();
+        }
+      }
+      requestAnimationFrame(fall);
+    }
+
+    for (let i = 0; i < 4; i++) {
+      setTimeout(spawnGlitter, i * 350);
+    }
+    setInterval(spawnGlitter, 1300);
+
+    // =========================================================
+    // 5. LIVE CLOCK, PLAYER STATUS, ORACLE & ? BLOCK COINS
+    // =========================================================
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function petAction(type) {
+      const face = document.getElementById("petFace");
+      const status = document.getElementById("petStatus");
+      if (type === "milo") {
+        face.textContent = "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧🍄";
+        status.textContent = "Status: SUPER MUSHROOM UP!";
+      } else {
+        face.textContent = "ヘ( ^o^)ノ＼(^_^ )🎧";
+        status.textContent = "Status: Stage BGM Active!";
+      }
+      hitQuestionBlock();
+    }
+
+    const fortunes = [
+      "\"A+ rank cleared for this web assignment!! 🎓⭐\"",
+      "\"1-UP! Your bias knows you exist ✨\"",
+      "\"Power-Up unlocked: Iced Milo boost 🍫⚡\"",
+      "\"Warp pipe straight to front-row tickets 🎟️\"",
+      "\"Starman invincibility activated today 🌟\""
+    ];
+    function newFortune() {
+      const pick = fortunes[Math.floor(Math.random() * fortunes.length)];
+      document.getElementById("fortuneText").textContent = pick;
+      hitQuestionBlock();
+    }
+
+    let coins = 26;
+    let score = 9900;
+    function hitQuestionBlock() {
+      coins++;
+      score += 100;
+      document.getElementById("coinCount").textContent = coins;
+      document.getElementById("hudCoins").textContent = coins;
+      document.getElementById("hypeCount").textContent = score;
+      document.getElementById("hudScore").textContent = String(score).padStart(6, "0");
+
+      for (let i = 0; i < 7; i++) {
+        const burst = document.createElement("div");
+        const icons = ["🪙", "⭐", "🍄", "✨", "1UP"];
+        burst.textContent = icons[Math.floor(Math.random() * icons.length)];
+        burst.style.position = "fixed";
+        burst.style.left = (15 + Math.random() * 70) + "vw";
+        burst.style.top = (25 + Math.random() * 50) + "vh";
+        burst.style.fontSize = "20px";
+        burst.style.fontWeight = "bold";
+        burst.style.color = "#EAB308";
+        burst.style.pointerEvents = "none";
+        burst.style.zIndex = "9999";
+        burst.style.transition = "all 0.85s ease-out";
+        document.body.appendChild(burst);
+
+        setTimeout(() => {
+          burst.style.opacity = "0";
+          burst.style.transform = `translate(${(Math.random() - 0.5) * 130}px, -85px) scale(1.4)`;
+        }, 30);
+        setTimeout(() => burst.remove(), 900);
+      }
+    }
+  </script>
+</body>
+</html>
