@@ -1,0 +1,469 @@
+/* =========================================================
+   Y2K MERRY CANDY SCRAPBOOK (STYLE.CSS)
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* MERRY SHERBET & CONFETTI SCROLLBAR */
+::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+
+::-webkit-scrollbar-track {
+  background: repeating-linear-gradient(
+    45deg,
+    #FFF3A1,
+    #FFF3A1 10px,
+    #FFD1EA 10px,
+    #FFD1EA 20px,
+    #CCF6FF 20px,
+    #CCF6FF 30px
+  );
+  border-left: 3px solid #1E1633;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF4FA3, #C084FC, #38BDF8, #B8F25E);
+  border: 2.5px solid #1E1633;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFE14D, #FF4FA3, #67E8F9);
+}
+
+/* MERRY PASTEL-POP CONFETTI + SOFT GRID BACKGROUND */
+body {
+  background-color: #FFF6FA;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(255, 110, 180, 0.24) 0%, transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(72, 209, 255, 0.25) 0%, transparent 38%),
+    radial-gradient(circle at 84% 86%, rgba(190, 242, 100, 0.30) 0%, transparent 38%),
+    radial-gradient(circle at 16% 84%, rgba(216, 180, 254, 0.28) 0%, transparent 36%),
+    radial-gradient(#FF5CA8 2.2px, transparent 2.2px),
+    radial-gradient(#38BDF8 2.2px, transparent 2.2px),
+    radial-gradient(#FFD426 2.2px, transparent 2.2px),
+    radial-gradient(#C084FC 1.9px, transparent 1.9px),
+    linear-gradient(to right, rgba(255, 110, 180, 0.11) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.11) 1.5px, transparent 1.5px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    54px 54px,
+    54px 54px,
+    44px 44px,
+    66px 66px,
+    24px 24px,
+    24px 24px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    27px 27px,
+    14px 28px,
+    38px 14px,
+    0 0,
+    0 0;
+  background-attachment: fixed;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1E1633;
+  margin: 0;
+  padding: 22px;
+  overflow-x: hidden;
+
+  /* Y2K Cherry Charm Cursor (hot-spot near top-left tip) */
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M13 11 C14 5, 19 3, 23 4' stroke='%2322C55E' stroke-width='2.2' fill='none' stroke-linecap='round'/><path d='M13 11 C11 7, 8 6, 6 7' stroke='%2322C55E' stroke-width='2.2' fill='none' stroke-linecap='round'/><circle cx='9' cy='18' r='5.5' fill='%23FF3B8D' stroke='%231E1633' stroke-width='1.8'/><circle cx='19' cy='20' r='5.5' fill='%23FF3B8D' stroke='%231E1633' stroke-width='1.8'/><circle cx='7.5' cy='16.5' r='1.5' fill='%23FFFFFF'/><circle cx='17.5' cy='18.5' r='1.5' fill='%23FFFFFF'/></svg>") 4 4, auto;
+}
+
+/* Y2K Starry Sparkle Wand Cursor for Interactive Elements */
+a,
+button,
+.polaroid,
+.nav-btn {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'><polygon points='11,2 13.5,8.5 20.5,9 15,13.5 16.8,20.5 11,16.5 5.2,20.5 7,13.5 1.5,9 8.5,8.5' fill='%23FFE14D' stroke='%231E1633' stroke-width='1.7' stroke-linejoin='round'/><line x1='15' y1='17' x2='26' y2='27' stroke='%23FF4FA3' stroke-width='4.2' stroke-linecap='round'/><line x1='15' y1='17' x2='26' y2='27' stroke='%231E1633' stroke-width='1.5' stroke-linecap='round'/><circle cx='23' cy='6' r='2' fill='%2338BDF8'/></svg>") 11 2, pointer;
+}
+
+/* SWEET SHERBET SELECTION HIGHLIGHT */
+::selection {
+  background: #FF4FA3;
+  color: #FFF9B0;
+}
+
+/* SCRAPBOOK CONTAINER */
+.container {
+  max-width: 1120px;
+  width: 92%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* BUBBLE & DISPLAY HEADINGS WITH FESTIVE DOUBLE-HALO */
+h1,
+h2,
+h3 {
+  font-family: 'Fredoka', sans-serif;
+  margin-top: 0;
+  letter-spacing: 0.4px;
+}
+
+h1 {
+  font-weight: 700;
+  color: #1E1633;
+  text-shadow:
+    2.5px 2.5px 0px #FFFFFF,
+    5px 5px 0px #FF7AC6,
+    7.5px 7.5px 0px #7DD3FC;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 1.48em;
+}
+
+/* MERRY NEO-BRUTALIST SCRAPBOOK CARDS */
+.card {
+  position: relative;
+  background-color: #FFFDFB;
+  background-image:
+    radial-gradient(rgba(255, 110, 180, 0.13) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(56, 189, 248, 0.13) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  border: 3px solid #1E1633;
+  box-shadow:
+    5px 5px 0px #7DD3FC,
+    10px 10px 0px #FF85C8,
+    13px 13px 0px #1E1633;
+  border-radius: 26px;
+  padding: 22px 24px;
+  margin-bottom: 28px;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px) rotate(-0.35deg);
+  box-shadow:
+    6px 6px 0px #BEF264,
+    11px 11px 0px #D8B4FE,
+    14px 14px 0px #1E1633;
+}
+
+/* TOP NAVIGATION BAR (FESTIVE RIBBON & CONFETTI DOCK) */
+.navbar {
+  text-align: center;
+  margin-bottom: 28px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFF078,
+    #FFF078 13px,
+    #FFF9C4 13px,
+    #FFF9C4 26px,
+    #FFD6EC 26px,
+    #FFD6EC 39px,
+    #E0F7FF 39px,
+    #E0F7FF 52px
+  );
+  border: 3px solid #1E1633;
+  box-shadow:
+    5px 5px 0px #FF85C8,
+    10px 10px 0px #7DD3FC,
+    13px 13px 0px #1E1633;
+  border-radius: 26px;
+  padding: 14px 16px;
+}
+
+.nav-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #1E1633;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 8px 17px;
+  margin: 4px 5px;
+  border: 2.8px solid #1E1633;
+  border-radius: 999px;
+  box-shadow: 3.5px 3.5px 0px #1E1633;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.nav-btn:nth-child(odd) {
+  transform: rotate(-1.6deg);
+}
+
+.nav-btn:nth-child(even) {
+  transform: rotate(1.6deg);
+}
+
+.nav-btn:hover {
+  transform: rotate(-5deg) scale(1.13) translateY(-3px);
+  box-shadow: 5.5px 5.5px 0px #1E1633;
+  filter: saturate(1.12) brightness(1.05);
+}
+
+.nav-btn:active {
+  transform: translate(2px, 2px) scale(0.96);
+  box-shadow: 1.5px 1.5px 0px #1E1633;
+}
+
+/* MERRY CANDY & SHERBET GRADIENTS */
+.pink {
+  background: linear-gradient(135deg, #FF4FA3 0%, #FF8AC6 55%, #FFC6E3 100%) !important;
+  color: #FFFFFF !important;
+  text-shadow: 1px 1px 0px rgba(30, 22, 51, 0.35);
+}
+
+.lime {
+  background: linear-gradient(135deg, #B4F43A 0%, #D4FC79 58%, #EEFFB8 100%) !important;
+  color: #1E1633 !important;
+}
+
+.blue {
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 58%, #BAE6FD 100%) !important;
+  color: #FFFFFF !important;
+  text-shadow: 1px 1px 0px rgba(30, 22, 51, 0.3);
+}
+
+.yellow {
+  background: linear-gradient(135deg, #FFE14D 0%, #FFF08A 58%, #FEF9C3 100%) !important;
+  color: #1E1633 !important;
+}
+
+.purple {
+  background: linear-gradient(135deg, #C084FC 0%, #E879F9 58%, #FAE8FF 100%) !important;
+  color: #1E1633 !important;
+}
+
+.orange {
+  background: linear-gradient(135deg, #FF7A2F 0%, #FFAD5A 58%, #FFE0A3 100%) !important;
+  color: #FFFFFF !important;
+  text-shadow: 1px 1px 0px rgba(30, 22, 51, 0.3);
+}
+
+.cyan {
+  background: linear-gradient(135deg, #22D3EE 0%, #7CE8FA 58%, #CFFAFE 100%) !important;
+  color: #1E1633 !important;
+}
+
+.mint {
+  background: linear-gradient(135deg, #34D399 0%, #86EFAC 58%, #DCFCE7 100%) !important;
+  color: #1E1633 !important;
+}
+
+/* POLAROID PHOTO FRAME WITH FESTIVE WASHI TAPE */
+.polaroid {
+  position: relative;
+  background-color: #FFFDF9;
+  border: 3px solid #1E1633;
+  box-shadow:
+    5px 5px 0px #7DD3FC,
+    9px 9px 0px #FF85C8,
+    12px 12px 0px #1E1633;
+  padding: 11px 11px 18px 11px;
+  display: inline-block;
+  margin: 12px;
+  text-align: center;
+  width: 205px;
+  vertical-align: top;
+  border-radius: 16px;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3.5deg);
+  width: 86px;
+  height: 21px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 225, 77, 0.92),
+    rgba(255, 225, 77, 0.92) 6px,
+    rgba(255, 105, 180, 0.78) 6px,
+    rgba(255, 105, 180, 0.78) 12px
+  );
+  border-left: 2px dashed rgba(30, 22, 51, 0.55);
+  border-right: 2px dashed rgba(30, 22, 51, 0.55);
+  box-shadow: 0 2px 5px rgba(30, 22, 51, 0.16);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.07) translateY(-5px);
+  box-shadow:
+    6px 6px 0px #BEF264,
+    11px 11px 0px #FF85C8,
+    14px 14px 0px #1E1633;
+  z-index: 15;
+}
+
+.polaroid img,
+.polaroid video {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border: 2.5px solid #1E1633;
+  border-radius: 10px;
+  display: block;
+}
+
+.tilt-left {
+  transform: rotate(-3deg);
+}
+
+.tilt-right {
+  transform: rotate(3deg);
+}
+
+/* MERRY STICKER BADGES */
+.highlight-yellow {
+  display: inline-block;
+  background: linear-gradient(120deg, #FFE14D, #FFF59D);
+  color: #1E1633;
+  border: 2.5px solid #1E1633;
+  box-shadow: 3px 3px 0px #FF7AC6, 5px 5px 0px #1E1633;
+  padding: 4px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.highlight-lime {
+  display: inline-block;
+  background: linear-gradient(120deg, #C4F95C, #E9FFB8);
+  color: #1E1633;
+  border: 2.5px solid #1E1633;
+  box-shadow: 3px 3px 0px #67E8F9, 5px 5px 0px #1E1633;
+  padding: 4px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.highlight-pink {
+  display: inline-block;
+  background: linear-gradient(120deg, #FF5CA8, #FF99CC);
+  color: #FFFFFF;
+  border: 2.5px solid #1E1633;
+  box-shadow: 3px 3px 0px #FFE14D, 5px 5px 0px #1E1633;
+  padding: 4px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-shadow: 1px 1px 0px rgba(30, 22, 51, 0.3);
+}
+
+/* CUTE LISTS & PASTEL-CANDY TABLES */
+ul {
+  padding-left: 22px;
+}
+
+ul li::marker {
+  content: "✦ ";
+  color: #FF4FA3;
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: #FFFDFB;
+  border: 3px solid #1E1633;
+  box-shadow: 5px 5px 0px #7DD3FC, 9px 9px 0px #1E1633;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+th {
+  background: linear-gradient(90deg, #FF66B3, #C084FC, #60A5FA);
+  color: #FFFFFF;
+  font-family: 'Fredoka', sans-serif;
+  padding: 11px 14px;
+  border-bottom: 2.5px solid #1E1633;
+  border-right: 2px solid #1E1633;
+  text-align: left;
+  text-shadow: 1px 1px 0px rgba(30, 22, 51, 0.3);
+}
+
+th:last-child,
+td:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 10px 14px;
+  border-bottom: 2px solid #1E1633;
+  border-right: 2px solid #1E1633;
+  color: #1E1633;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:nth-child(even) td {
+  background-color: #FFFBEB;
+}
+
+tr:nth-child(odd) td {
+  background-color: #FFF1F7;
+}
+
+/* STICKER STRIP & FESTIVE SHIMMER FOOTER */
+.sticker-strip {
+  text-align: center;
+  margin: 14px 0;
+  font-size: 24px;
+  letter-spacing: 8px;
+  filter: drop-shadow(2px 2px 0px rgba(30, 22, 51, 0.45));
+}
+
+.footer-box {
+  text-align: center;
+  background: linear-gradient(90deg, #D4FC79, #7CE8FA, #FF8AC6, #FFE14D, #E879F9);
+  background-size: 220% 220%;
+  animation: merryShimmer 6s ease-in-out infinite;
+  color: #1E1633;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  border: 3px solid #1E1633;
+  box-shadow:
+    5px 5px 0px #FF85C8,
+    10px 10px 0px #1E1633;
+  border-radius: 22px;
+  padding: 16px 20px;
+  margin-top: 22px;
+}
+
+@keyframes merryShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-box {
+    animation: none;
+  }
+  .card,
+  .nav-btn,
+  .polaroid {
+    transition: none;
+  }
+}
